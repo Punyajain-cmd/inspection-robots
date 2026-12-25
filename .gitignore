@@ -1,0 +1,10 @@
+cad/.venv/
+**/__pycache__/
+*.pyc
+*.FCBak
+*.FCStd1
+Inspection-Robots-Package.zip
+Inspection-Robots-Complete.zip
+tmp/
+.DS_Store
+Thumbs.db

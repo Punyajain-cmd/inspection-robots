@@ -6,6 +6,14 @@ Ten confined-infrastructure inspection jobs, each with a machine derived from th
 
 This is a design study. The machines have not been built or tested for this work. The sheets are marked DESIGN LAYOUT, NOT FOR MANUFACTURE.
 
+## Published copies
+
+- Study page: https://inspection-robots.vercel.app/
+- Portfolio page: https://punyajain.vercel.app/inspection-robots/
+- Personal site: https://punya-personal-site.vercel.app/inspection-robots/
+- Dataset: https://huggingface.co/datasets/punyajain/inspection-robots
+- Paper: `papers/inspection-robots-design-study.pdf`
+
 ## What is here
 
 - `Inspection-Robot-Challenges.md` — survey and first-principles designs, compiled 14 December 2026.

@@ -18,6 +18,12 @@ This dataset holds the public design-study paper, the survey document, the layou
 
 It is not an experimental dataset. No robot in this release was built or tested for this work. The drawings are design layouts, not shop drawings. Vendor numbers in the survey are vendor claims. Layout envelopes are CAD bounding boxes.
 
+## Published copies
+
+- Study page: https://inspection-robots.vercel.app/
+- Portfolio page: https://punyajain.vercel.app/inspection-robots/
+- Source: https://github.com/Punyajain-cmd/inspection-robots
+
 ## Contents
 
 - `inspection-robots-design-study.pdf` — design-study paper, 25 December 2026

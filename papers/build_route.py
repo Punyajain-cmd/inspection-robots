@@ -183,7 +183,7 @@ def header_footer(canvas, doc):
     canvas.setFont("Times-Roman", 8)
     canvas.setFillColor(HEAD)
     canvas.drawString(18 * mm, A4[1] - 11 * mm, "Manufacturing route")
-    canvas.drawRightString(A4[0] - 18 * mm, A4[1] - 11 * mm, "Design route, 26 December 2026")
+    canvas.drawRightString(A4[0] - 18 * mm, A4[1] - 11 * mm, "Design route, 27 December 2026")
     canvas.drawString(18 * mm, 7 * mm, "Punya Malaiya Jain  ·  IIT Madras")
     canvas.drawRightString(A4[0] - 18 * mm, 7 * mm, str(doc.page))
     canvas.restoreState()
@@ -249,7 +249,7 @@ def build():
     story.append(P("Indian Institute of Technology Madras", st["author"]))
     story.append(Spacer(1, 2 * mm))
     story.append(P(
-        "26 December 2026. Companion to the design study. Not a shop traveller.",
+        "27 December 2026. Companion to the design study. Not a shop traveller.",
         st["meta"],
     ))
 
@@ -288,7 +288,7 @@ def build():
     story.append(P("3. Processes", st["h1"]))
     story.append(bullets([
         "Cutoff. First cut. No coolant on these short cuts. Brush swarf off; do not wash it into the lathe ways.",
-        "Turning and boring. The only machine-tool process. Swing 360 mm, between centres 560 mm.",
+        "Turning and boring. The only machine-tool process. Swing 460 mm, between centres 560 mm.",
         "Drilling and tapping. From the tailstock, on the same spindle.",
         "Spring winding. 0.8 mm music wire on a 4 mm mandrel, one wire diameter of pitch per turn.",
         "Solution treatment. 6061 at 530 C for 45 min for these sections.",
@@ -308,8 +308,8 @@ def build():
     ))
     story.append(bullets([
         "MF-01 cutoff saw. First cut. Bought band, 16 mm wide. Two 280 mm wheels. Screw vise. Capacity 40 mm bar, 32 mm plate, blank 680 x 420 mm.",
-        "MF-02 bench lathe. Turns, bores, drills, taps, and winds springs. Swing 360 mm, between centres 560 mm, spindle 40 mm, bearings 120 mm apart. A roughing cut in 6061, 1 mm deep at 0.2 mm per revolution, is about 150 N. The bed is a 280 x 140 mm box so that cut does not move the tool by a useful amount.",
-        "MF-03 furnace. Chamber 700 x 460 x 180 mm, 70 mm firebrick, Tmax 650 C, two K-type thermocouples. One controls. The second cuts power if the controller fails. The chamber takes the 640 x 400 x 150 mm hull blank.",
+        "MF-02 bench lathe. Turns, bores, drills, taps, and winds springs. Swing 460 mm, between centres 560 mm, spindle 40 mm, bearings 120 mm apart. A roughing cut in 6061, 1 mm deep at 0.2 mm per revolution, is about 150 N. The bed is a 280 x 140 mm box so that cut does not move the tool by a useful amount.",
+        "MF-03 furnace. Chamber 700 x 460 x 240 mm, 70 mm firebrick, Tmax 650 C, two K-type thermocouples. One controls. The second cuts power if the controller fails. The chamber takes the 640 x 400 x 150 mm hull blank and the 210 mm cutter drum.",
         "MF-04 quench tank. Sits at the furnace door. Tank 820 x 540 x 420 mm, about 170 litres. Stainless basket goes into the furnace with the parts and takes the 640 mm hull.",
         "MF-05 spring mandrel and guide. Chucks in the lathe. Tension pad and pitch screw.",
         "MF-06 calibration and pull stand. Steel tape 2 m, scale to 250 N, weights 1, 2, 5, and 10 N.",
@@ -320,11 +320,12 @@ def build():
         "The shop machines are sized to the measured layout blanks, not to the earlier "
         "small shop. Largest made blanks on the robot layouts: hydraulic body "
         "640 x 400 x 150 mm, deck hull 620 x 400 x 140 mm, pressure hull "
-        "560 x 340 x 120 mm, mast inner tube 480 x 26 x 26 mm, dredge drive axle "
+        "560 x 340 x 120 mm, mast inner tube 540 x 26 x 26 mm, dredge drive axle "
         "470 x 28 x 28 mm, reel flange 340 x 340 x 12 mm, tubesheet coupon "
-        "360 x 280 x 32 mm. The saw takes a 680 x 420 mm blank and 32 mm plate. "
-        "The lathe swing is 360 mm and the distance between centres is 560 mm. "
-        "The furnace chamber is 700 x 460 x 180 mm. The quench basket is 680 x 440 mm.",
+        "360 x 280 x 32 mm, Ward mobile base 420 mm diameter, cutter drum 210 mm across the teeth. "
+        "The saw takes a 680 x 420 mm blank and 32 mm plate. "
+        "The lathe swing is 460 mm and the distance between centres is 560 mm. "
+        "The furnace chamber is 700 x 460 x 240 mm. The quench basket is 680 x 440 mm.",
         st["body"],
     ))
     story.append(P(

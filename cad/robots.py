@@ -108,13 +108,13 @@ def build_section(deployed: bool = True) -> Model:
             "Tracked flipper chassis for box and round culverts from about 450 mm.",
             "LiDAR above the waterline and a profiling sonar below, on one mast.",
             "Tether payout is the primary chainage. The vehicle is always recoverable.",
-            "Stowed envelope 650 × 340 × 200 mm. Mast travel to 1000 mm in this layout.",
+            "Stowed envelope 650 × 340 × 200 mm. Mast travel to 1200 mm in this layout.",
             "Shown pose: " + pose + ".",
         ],
         [
             ("Stowed envelope", "650 × 340 × 200 mm"),
             ("Design width", "340 mm"),
-            ("Mast", "200 mm stowed / 1000 mm deployed"),
+            ("Mast", "200 mm stowed / 1200 mm deployed"),
             ("Mass target", "20–30 kg"),
             ("Power", "48 V, fibre tether, 300 m"),
             ("Rating", "IP68, pull-home tether"),
@@ -131,11 +131,18 @@ def build_section(deployed: bool = True) -> Model:
     _hull(model, 450, 200, 78, 0, 0, 96)
     model.add(box(70, 160, 28, -170, 0, 142), "gas_pack", SENSOR, "Gas module O2 LEL H2S CO")
     model.add(cyl_x(16, 36, -245, 0, 96), "tether_gland", BRONZE, "Tether gland")
-    # Deployed mast reaches 1000 mm. Stowed, the head sits inside the 200 mm envelope.
+    # Forward and rear cameras stay inside the stowed envelope. The mast camera is the zoom still.
+    fwd_body, fwd_lens = camera(248, 0, 108, 0.7, "x")
+    model.add(fwd_body, "cam_fwd", DARK, "Forward camera")
+    model.add(fwd_lens, "cam_fwd_lens", LENS, "Forward camera lens")
+    rear_body, rear_lens = camera(-248, 0, 108, 0.7, "-x")
+    model.add(rear_body, "cam_rear", DARK, "Rear camera")
+    model.add(rear_lens, "cam_rear_lens", LENS, "Rear camera lens")
+    # Deployed mast travel is 1200 mm. Stowed, the head sits inside the 200 mm envelope.
     if deployed:
-        head_z = 960
-        model.add(cyl_z(20, 430, 0, 0, 355), "mast_outer", ALLOY, "Mast outer tube")
-        model.add(cyl_z(13, 480, 0, 0, 740), "mast_inner", ALLOY, "Mast inner tube")
+        head_z = 1150
+        model.add(cyl_z(20, 520, 0, 0, 400), "mast_outer", ALLOY, "Mast outer tube")
+        model.add(cyl_z(13, 540, 0, 0, 920), "mast_inner", ALLOY, "Mast inner tube")
     else:
         head_z = 132
         model.add(cyl_z(20, 36, 0, 0, 158), "mast_outer", ALLOY, "Mast outer tube")
@@ -457,7 +464,7 @@ def build_skin() -> Model:
         [
             "Vacuum crawler sent only to stations a drone screen has already flagged.",
             "Six cups in three pairs. One pair can be reseated while the others hold.",
-            "Pulse-echo wheel probe for spar cap and bondline. Thermography is a second payload.",
+            "Pulse-echo wheel probe for spar cap and bondline. The thermography head is the second payload.",
             "Cup diameter is limited by the local leading-edge radius.",
             "Worst case for adhesion is the underside of a blade parked near vertical.",
         ],
@@ -482,6 +489,7 @@ def build_skin() -> Model:
         model.add(suction_cup(x, y, 0, 56), f"cup_{i}", CUP, "Suction cup")
     model.add(cyl_y(26, 36, 0, 0, 26), "ut_wheel", SENSOR, "Ultrasonic wheel probe")
     model.add(box(50, 40, 22, 0, 0, 108), "probe_body", SENSOR, "Probe body")
+    model.add(box(36, 28, 18, -40, 0, 118), "thermal", SENSOR, "Thermography head")
     body, lens = camera(210, 0, 128, 0.7, "x")
     model.add(body, "cam", DARK, "Camera")
     model.add(lens, "cam_lens", LENS, "Camera lens")
@@ -565,6 +573,8 @@ def build_index() -> Model:
     model.add(cyl_z(8, 90, 28, 0, 120), "probe", SENSOR, "IRIS or ECT probe")
     model.add(box(36, 30, 20, 28, 0, 176), "probe_clamp", DARK, "Probe clamp")
     model.add(cyl_z(11, 16, 0, 0, 48), "lance_bush", BRONZE, "Lance guide bush")
+    model.add(box(28, 22, 18, 48, 0, 196), "map_cam", DARK, "Tubesheet camera")
+    model.add(cyl_z(6, 10, 48, 0, 184), "map_lens", LENS, "Tubesheet camera lens")
     for x, y in ((-200, -160), (-200, 160), (200, -160), (200, 160)):
         sign = 1 if y > 0 else -1
         model.add(box(36, 14, 12, x, y - sign * 22, 38), f"clamp_{x}_{y}", DARK, "Flange clamp")
@@ -616,7 +626,7 @@ def build_duct() -> Model:
         [
             ("Envelope", "280 × 180 × 110 mm"),
             ("Range", "Tether past a few bends"),
-            ("Sensors", "Front and rear cameras, particle counter"),
+            ("Sensors", "Front and rear cameras, particle counter, humidity, raking light"),
             ("Standard", "Feed an existing hygiene grade, do not invent one"),
         ],
     )
@@ -625,6 +635,9 @@ def build_duct() -> Model:
     _track_vehicle(model, length=230, height=70, width=28, y=-y, thick=8, wheel_n=3)
     _hull(model, 160, 96, 34, 0, 0, 78, wall=3)
     model.add(box(60, 40, 24, -20, 0, 102), "counter", SENSOR, "Particle counter")
+    model.add(box(22, 16, 12, 20, 28, 100), "humidity", SENSOR, "Humidity sensor")
+    model.add(cyl_x(5, 16, 108, 18, 72), "rake", LENS, "Raking light")
+    model.add(box(18, 14, 12, 88, 18, 72), "close_cam", DARK, "Close-up camera")
     for x, fwd, tag in ((95, "x", "front"), (-95, "-x", "rear")):
         body, lens = camera(x, 0, 78, 0.55, fwd)
         model.add(body, f"cam_{tag}", DARK, "Camera")
@@ -928,6 +941,7 @@ def build_sump() -> Model:
             "The robot is a positioned suction mouth. It breaks yield stress locally and does not bucket the sludge.",
             "Folds through a 600 mm manhole. Width 560 mm, height 380 mm in this layout.",
             "Rubber tracks and low ground pressure. Magnets are not the way across soft sludge.",
+            "In black crude the scanning sonar is the eye. A camera is omitted on this layout.",
             "Shore crude certification is a notified-body item and will change materials. Start that before tooling.",
         ],
         [
@@ -955,6 +969,8 @@ def build_sump() -> Model:
     model.add(box(140, 90, 44, -80, 0, 330), "manifold", FRAME, "Hydraulic manifold")
     model.add(cyl_z(10, 36, -40, 32, 300), "hyd_a", BRONZE, "Hydraulic coupling")
     model.add(cyl_z(10, 36, -40, -32, 300), "hyd_b", BRONZE, "Hydraulic return")
+    sonar = cyl_x(48, 90, 300, 0, 250).rotate((300, 0, 250), (300, 1, 250), -16)
+    model.add(sonar, "sonar", SENSOR, "Scanning sonar")
     return model
 
 

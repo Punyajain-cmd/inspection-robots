@@ -18,10 +18,10 @@ This is a design study. The machines have not been built or tested for this work
 ## What is here
 
 - `Inspection-Robot-Challenges.md` — survey and first-principles designs, compiled 14 December 2026.
-- `papers/inspection-robots-design-study.pdf` — public design-study paper, 25 December 2026, sheets revised 26 December 2026.
-- `papers/manufacturing-route.pdf` — stepwise route from wrought stock, 26 December 2026. Not a qualified process.
+- `papers/inspection-robots-design-study.pdf` — public design-study paper, 25 December 2026, sheets revised 27 December 2026.
+- `papers/manufacturing-route.pdf` — stepwise route from wrought stock, 27 December 2026. Not a qualified process.
 - `cad/` — CadQuery source for the robots and the shop machines.
-- `cad/out/` — STEP, STL, PDF, PNG, DXF, FreeCAD, manifest, and the drawing index. Sheets are Revision D, 26 December 2026. Shop machines are sized to the measured robot blanks.
+- `cad/out/` — STEP, STL, PDF, PNG, DXF, FreeCAD, manifest, and the drawing index. Sheets are Revision E, 27 December 2026. Shop machines are sized to the measured robot blanks.
 
 ## Machines
 

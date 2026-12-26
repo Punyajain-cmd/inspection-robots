@@ -257,7 +257,7 @@ def build():
     story.append(P("Indian Institute of Technology Madras", st["author"]))
     story.append(Spacer(1, 2 * mm))
     story.append(P(
-        "25 December 2026. Sheets revised 26 December 2026, Revision D. Draft for public release. Not peer reviewed.",
+        "25 December 2026. Sheets revised 27 December 2026, Revision E. Draft for public release. Not peer reviewed.",
         st["meta"],
     ))
 
@@ -341,7 +341,7 @@ def build():
         "mixed water, silt, and a section that is not a round sewer. Section is a tracked "
         "crawler with front and rear flippers. The written stowed envelope is about "
         "650 x 340 x 200 mm, so it enters a 450 mm opening. The measured stowed solid is "
-        "651 x 340 x 183 mm. A mast raises the geometry sensors to the section axis. Airborne "
+        "651 x 340 x 183 mm. A mast raises the geometry sensors to the section axis, with travel to 1200 mm. Airborne "
         "geometry is a laser profiler. Underwater geometry is a profiling sonar, on the same "
         "clock. Atmosphere is logged against chainage. The operator drives. Full autonomy in "
         "unknown debris adds a blockage and does not remove the person at the portal. If the "
@@ -433,7 +433,7 @@ def build():
         "lets the surface crew mark the dig. The measured Main solid is 234 x 106 x 100 mm, "
         "inside the written target of about 300 x 120 x 110 mm. A bore under 200 mm stays with "
         "Elbow. Duct is a hygiene crawler under 200 mm wide and 120 mm tall; the measured solid "
-        "is 230 x 168 x 118 mm. Ward samples air on a route and does not declare a ward safe. "
+        "is 231 x 168 x 118 mm. Ward samples air on a route and does not declare a ward safe. "
         "Void is a tethered snake for one void a rescuer points at.",
         st["body"],
     ))
@@ -476,8 +476,8 @@ def build():
     ))
     story.append(P(
         "Table 1 lists the measured axis-aligned envelopes of the layout solids on "
-        "25 December 2026. These numbers are CAD bounding boxes. They are not weighed masses, "
-        "and they are not shop dimensions. Revision D of the sheets, 26 December 2026, "
+        "27 December 2026. These numbers are CAD bounding boxes. They are not weighed masses, "
+        "and they are not shop dimensions. Revision E of the sheets, 27 December 2026, "
         "prints the measured solid beside the written target and keeps the full notes.",
         st["body"],
     ))
@@ -499,8 +499,8 @@ def build():
     ))
     story.append(bullets([
         "Cutoff saw, MF-01. First cut. Capacity 40 mm bar, 32 mm plate, and a 680 x 420 mm blank. The blade is a bought band.",
-        "Bench lathe, MF-02. The only machine tool. It turns, bores, drills from the tailstock, taps, and winds springs on a mandrel. Swing 360 mm, between centres 560 mm, spindle 40 mm. A roughing cut in 6061, 1 mm deep at 0.2 mm per revolution, is about 150 N. The bed is a 280 x 140 mm box so that cut does not move the tool by a useful amount.",
-        "Furnace, MF-03, and quench tank, MF-04. One chamber, 700 x 460 x 180 mm, 70 mm firebrick, Tmax 650 C, two K-type thermocouples. The chamber takes the 640 x 400 x 150 mm hull blank. 6061 solution at 530 C for 45 min, quench in under 15 s into water below 27 C, about 170 litres, then age at 177 C for 8 h. Finish-turn mating diameters after age, not before. Music wire, ASTM A228, is stress-relieved at 232 C for 30 min, then the 15 N arm force is checked again.",
+        "Bench lathe, MF-02. The only machine tool. It turns, bores, drills from the tailstock, taps, and winds springs on a mandrel. Swing 460 mm, between centres 560 mm, spindle 40 mm. A roughing cut in 6061, 1 mm deep at 0.2 mm per revolution, is about 150 N. The bed is a 280 x 140 mm box so that cut does not move the tool by a useful amount.",
+        "Furnace, MF-03, and quench tank, MF-04. One chamber, 700 x 460 x 240 mm, 70 mm firebrick, Tmax 650 C, two K-type thermocouples. The chamber takes the 640 x 400 x 150 mm hull blank and the 210 mm cutter drum. 6061 solution at 530 C for 45 min, quench in under 15 s into water below 27 C, about 170 litres, then age at 177 C for 8 h. Finish-turn mating diameters after age, not before. Music wire, ASTM A228, is stress-relieved at 232 C for 30 min, then the 15 N arm force is checked again.",
         "Spring mandrel, MF-05. Chucks in the lathe. Wire 0.8 mm, mandrel 4 mm.",
         "Calibration and pull stand, MF-06. Ten drum turns against a tape, then a dead pull with the robot powered off.",
     ], st["body"]))

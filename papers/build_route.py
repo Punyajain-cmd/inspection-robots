@@ -274,7 +274,7 @@ def build():
     story.append(P("2. Stepwise method", st["h1"]))
     story.append(bullets([
         "Write the machine from the layout: which bodies are turned, which are plate, and which stay bought.",
-        "Cut stock on the cutoff saw, MF-01. Leave stock on every face the lathe will finish. Capacity is 40 mm bar and 6 mm plate.",
+        "Cut stock on the cutoff saw, MF-01. Leave stock on every face the lathe will finish. Capacity is 40 mm bar, 32 mm plate, and a 680 x 420 mm blank.",
         "Rough-turn and bore on the bench lathe, MF-02. Leave 0.5 mm on diameters that will mate.",
         "Drill from the tailstock. Tap on the same lathe. Wind springs on the mandrel, MF-05, chucked in the lathe.",
         "Solution-treat 6061 in the furnace, MF-03, then quench in MF-04 within 15 s.",
@@ -288,11 +288,11 @@ def build():
     story.append(P("3. Processes", st["h1"]))
     story.append(bullets([
         "Cutoff. First cut. No coolant on these short cuts. Brush swarf off; do not wash it into the lathe ways.",
-        "Turning and boring. The only machine-tool process. Swing 160 mm, between centres 350 mm.",
+        "Turning and boring. The only machine-tool process. Swing 360 mm, between centres 560 mm.",
         "Drilling and tapping. From the tailstock, on the same spindle.",
         "Spring winding. 0.8 mm music wire on a 4 mm mandrel, one wire diameter of pitch per turn.",
         "Solution treatment. 6061 at 530 C for 45 min for these sections.",
-        "Quench. Water below 27 C, 18 litres, paddle running. Transfer under 15 s.",
+        "Quench. Water below 27 C, about 170 litres, paddle running. Transfer under 15 s. The tank takes the 640 mm hull.",
         "Age. 177 C for 8 h, then air cool.",
         "Spring relief. ASTM A228 at 232 C for 30 min, then air cool.",
         "Finish turn. After age, not before.",
@@ -307,15 +307,37 @@ def build():
         st["body"],
     ))
     story.append(bullets([
-        "MF-01 cutoff saw. First cut. Bought band, 10 mm wide. Two 180 mm wheels. Screw vise.",
-        "MF-02 bench lathe. Turns, bores, drills, taps, and winds springs. Spindle 32 mm, bearings 100 mm apart. A roughing cut in 6061, 1 mm deep at 0.2 mm per revolution, is about 150 N. The bed is a 160 x 90 mm box so that cut does not move the tool by a useful amount.",
-        "MF-03 furnace. Chamber 200 x 160 x 140 mm, 70 mm firebrick, Tmax 650 C, two K-type thermocouples. One controls. The second cuts power if the controller fails.",
-        "MF-04 quench tank. Sits at the furnace door. Stainless basket goes into the furnace with the parts.",
+        "MF-01 cutoff saw. First cut. Bought band, 16 mm wide. Two 280 mm wheels. Screw vise. Capacity 40 mm bar, 32 mm plate, blank 680 x 420 mm.",
+        "MF-02 bench lathe. Turns, bores, drills, taps, and winds springs. Swing 360 mm, between centres 560 mm, spindle 40 mm, bearings 120 mm apart. A roughing cut in 6061, 1 mm deep at 0.2 mm per revolution, is about 150 N. The bed is a 280 x 140 mm box so that cut does not move the tool by a useful amount.",
+        "MF-03 furnace. Chamber 700 x 460 x 180 mm, 70 mm firebrick, Tmax 650 C, two K-type thermocouples. One controls. The second cuts power if the controller fails. The chamber takes the 640 x 400 x 150 mm hull blank.",
+        "MF-04 quench tank. Sits at the furnace door. Tank 820 x 540 x 420 mm, about 170 litres. Stainless basket goes into the furnace with the parts and takes the 640 mm hull.",
         "MF-05 spring mandrel and guide. Chucks in the lathe. Tension pad and pitch screw.",
         "MF-06 calibration and pull stand. Steel tape 2 m, scale to 250 N, weights 1, 2, 5, and 10 N.",
     ], st["body"]))
 
-    story.append(P("5. Heat treatment", st["h1"]))
+    story.append(P("5. Stock and capacity", st["h1"]))
+    story.append(P(
+        "The shop machines are sized to the measured layout blanks, not to the earlier "
+        "small shop. Largest made blanks on the robot layouts: hydraulic body "
+        "640 x 400 x 150 mm, deck hull 620 x 400 x 140 mm, pressure hull "
+        "560 x 340 x 120 mm, mast inner tube 480 x 26 x 26 mm, dredge drive axle "
+        "470 x 28 x 28 mm, reel flange 340 x 340 x 12 mm, tubesheet coupon "
+        "360 x 280 x 32 mm. The saw takes a 680 x 420 mm blank and 32 mm plate. "
+        "The lathe swing is 360 mm and the distance between centres is 560 mm. "
+        "The furnace chamber is 700 x 460 x 180 mm. The quench basket is 680 x 440 mm.",
+        st["body"],
+    ))
+    story.append(P(
+        "Those four capacities cover the robot blanks above. The reference cable "
+        "jacket, 760 x 80 x 80 mm, and the reference elbow and tee are bought test "
+        "articles. They are not robot structure and they are not cut or heat-treated "
+        "on these machines. Shop frames larger than the saw blank, including the "
+        "lathe bed and the furnace case, are bought as cut plate and bar. The saw "
+        "is sized for the robot stock.",
+        st["body"],
+    ))
+
+    story.append(P("6. Heat treatment", st["h1"]))
     story.append(P(
         "6061 is bought as wrought stock and finished to T6 in this shop. Solution "
         "treat at 530 C for 45 min, quench in under 15 s into water below 27 C, then "
@@ -327,7 +349,7 @@ def build():
         st["body"],
     ))
 
-    story.append(P("6. Components", st["h1"]))
+    story.append(P("7. Components", st["h1"]))
     story.append(P(
         "Table 1 lists the named bodies on each layout. A body is marked bought when "
         "its layout name is a catalogue item used by the route: a motor, bearing, "
@@ -343,7 +365,7 @@ def build():
         st["caption"],
     ))
 
-    story.append(P("7. Build order", st["h1"]))
+    story.append(P("8. Build order", st["h1"]))
     story.append(P(
         "If these machines are built rather than only argued, the order in the design "
         "survey still holds: Chainage, Elbow, Section, Bay or Diaphragm, Index, Sump-B "
@@ -354,7 +376,7 @@ def build():
     ))
 
     story.append(KeepTogether([
-        P("8. Limits", st["h1"]),
+        P("9. Limits", st["h1"]),
         bullets([
             "No furnace cycle, quench, or pull in this route has been run for this study.",
             "The 150 N lathe cut and the heat-treatment times are design checks.",

@@ -314,7 +314,7 @@ def render_sheet(model, pdf_path: Path, dxf_path: Path, png_path: Path | None = 
     ax.text(12, 16, "DESIGN LAYOUT  ·  NOT FOR MANUFACTURE", fontsize=7, va="center")
     ax.text(230, 38, f"Scale {scale_label}", fontsize=8, va="center")
     ax.text(230, 26, "Units: mm", fontsize=7, va="center")
-    ax.text(230, 16, "Rev C    2026-12-26", fontsize=7, va="center")
+    ax.text(230, 16, "Rev D    2026-12-26", fontsize=7, va="center")
     ax.text(300, 38, "Sheet 1 of 1", fontsize=7, va="center")
     _projection_symbol(ax, 300, 18)
 
@@ -423,7 +423,7 @@ def render_index(rows, pdf_path: Path):
     ax.text(
         16,
         262,
-        "Parametric layout models for the ten challenges. Revision C, 26 Dec 2026. First-angle projection, millimetres.",
+        "Parametric layout models for the ten challenges. Revision D, 26 Dec 2026. First-angle projection, millimetres.",
         fontsize=8,
     )
     ax.text(

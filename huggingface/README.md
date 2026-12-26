@@ -29,7 +29,7 @@ It is not an experimental dataset. No robot in this release was built or tested 
 - `inspection-robots-design-study.pdf` — design-study paper, 25 December 2026, sheets revised 26 December 2026
 - `manufacturing-route.pdf` — stepwise route from wrought stock, 26 December 2026
 - `Inspection-Robot-Challenges.md` — survey and designs, 14 December 2026
-- `manifest.json` — measured layout envelopes, Revision C
+- `manifest.json` — measured layout envelopes, Revision D
 - `Inspection-Robots-Complete.zip` — source, STEP, STL, PDF, PNG, DXF, FreeCAD documents, paper, and manufacturing route
 
 ## Citation

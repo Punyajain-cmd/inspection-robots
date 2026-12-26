@@ -257,7 +257,7 @@ def build():
     story.append(P("Indian Institute of Technology Madras", st["author"]))
     story.append(Spacer(1, 2 * mm))
     story.append(P(
-        "25 December 2026. Sheets revised 26 December 2026. Draft for public release. Not peer reviewed.",
+        "25 December 2026. Sheets revised 26 December 2026, Revision D. Draft for public release. Not peer reviewed.",
         st["meta"],
     ))
 
@@ -477,7 +477,7 @@ def build():
     story.append(P(
         "Table 1 lists the measured axis-aligned envelopes of the layout solids on "
         "25 December 2026. These numbers are CAD bounding boxes. They are not weighed masses, "
-        "and they are not shop dimensions. Revision C of the sheets, 26 December 2026, "
+        "and they are not shop dimensions. Revision D of the sheets, 26 December 2026, "
         "prints the measured solid beside the written target and keeps the full notes.",
         st["body"],
     ))
@@ -498,9 +498,9 @@ def build():
         st["body"],
     ))
     story.append(bullets([
-        "Cutoff saw, MF-01. First cut. Capacity 40 mm bar and 6 mm plate. The blade is a bought band.",
-        "Bench lathe, MF-02. The only machine tool. It turns, bores, drills from the tailstock, taps, and winds springs on a mandrel. Swing 160 mm, between centres 350 mm, spindle 32 mm. A roughing cut in 6061, 1 mm deep at 0.2 mm per revolution, is about 150 N. The bed is a 160 x 90 mm box so that cut does not move the tool by a useful amount.",
-        "Furnace, MF-03, and quench tank, MF-04. One chamber, 200 x 160 x 140 mm, 70 mm firebrick, Tmax 650 C, two K-type thermocouples. 6061 solution at 530 C for 45 min, quench in under 15 s into water below 27 C, then age at 177 C for 8 h. Finish-turn mating diameters after age, not before. Music wire, ASTM A228, is stress-relieved at 232 C for 30 min, then the 15 N arm force is checked again.",
+        "Cutoff saw, MF-01. First cut. Capacity 40 mm bar, 32 mm plate, and a 680 x 420 mm blank. The blade is a bought band.",
+        "Bench lathe, MF-02. The only machine tool. It turns, bores, drills from the tailstock, taps, and winds springs on a mandrel. Swing 360 mm, between centres 560 mm, spindle 40 mm. A roughing cut in 6061, 1 mm deep at 0.2 mm per revolution, is about 150 N. The bed is a 280 x 140 mm box so that cut does not move the tool by a useful amount.",
+        "Furnace, MF-03, and quench tank, MF-04. One chamber, 700 x 460 x 180 mm, 70 mm firebrick, Tmax 650 C, two K-type thermocouples. The chamber takes the 640 x 400 x 150 mm hull blank. 6061 solution at 530 C for 45 min, quench in under 15 s into water below 27 C, about 170 litres, then age at 177 C for 8 h. Finish-turn mating diameters after age, not before. Music wire, ASTM A228, is stress-relieved at 232 C for 30 min, then the 15 N arm force is checked again.",
         "Spring mandrel, MF-05. Chucks in the lathe. Wire 0.8 mm, mandrel 4 mm.",
         "Calibration and pull stand, MF-06. Ten drum turns against a tape, then a dead pull with the robot powered off.",
     ], st["body"]))

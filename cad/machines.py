@@ -32,33 +32,33 @@ def build_saw() -> Model:
         "MF-01",
         "Cutoff saw",
         [
-            "First cut. Bar, rod, and sheet leave stock on every face the lathe will finish.",
-            "Capacity is 40 mm bar, the largest stock in this route.",
+            "First cut. Bar, rod, and plate leave stock on every face the lathe will finish.",
+            "Sized to the measured blanks: 40 mm bar, 32 mm plate, and a 680 x 420 mm plate blank. The earlier 6 mm plate limit could not cut the reel cheeks or the tubesheet coupon.",
             "The blade is a bought band. The wheels, vise, and frame are the machine.",
             "Coolant is not used on these short cuts. Swarf is brushed off, not washed into the ways of the lathe.",
         ],
         [
-            ("Capacity", "40 mm bar, 6 mm plate"),
-            ("Blade", "Bought band, 10 mm wide"),
-            ("Wheels", "180 mm, two"),
+            ("Capacity", "40 mm bar, 32 mm plate, blank 680 x 420 mm"),
+            ("Blade", "Bought band, 16 mm wide"),
+            ("Wheels", "280 mm, two"),
             ("Vise", "Screw, fixed jaw on the frame"),
-            ("Drive", "0.4 kW, belt"),
+            ("Drive", "0.75 kW, belt"),
         ],
     )
-    model.add(box(620, 280, 16, 0, 0, 8), "base", FRAME, "Base")
-    model.add(box(16, 240, 280, -250, 0, 156), "column_l", STEEL, "Wheel column")
-    model.add(box(16, 240, 280, 250, 0, 156), "column_r", STEEL, "Wheel column")
-    # Wheel centres at 200 mm. The lower blade run is at 110 mm, through the bar in the vise.
-    model.add(cyl_y(90, 18, -250, 0, 200), "wheel_l", DARK, "Blade wheel")
-    model.add(cyl_y(90, 18, 250, 0, 200), "wheel_r", DARK, "Blade wheel")
-    model.add(box(500, 2, 10, 0, 0, 290), "blade_top", ALLOY, "Band blade")
-    model.add(box(500, 2, 10, 0, 0, 110), "blade_cut", ALLOY, "Band blade, cutting run")
-    model.add(box(70, 40, 50, -80, 0, 80), "vise_fixed", STEEL, "Vise fixed jaw")
-    model.add(box(20, 40, 50, 10, 0, 80), "vise_moving", STEEL, "Vise moving jaw")
-    model.add(cyl_x(8, 70, 50, 0, 80), "vise_screw", BRONZE, "Vise screw")
-    model.add(cyl_x(22, 12, 90, 0, 80), "vise_wheel", DARK, "Vise handwheel")
-    model.add(cyl_x(40, 70, -250, -90, 70), "motor", DARK, "Drive motor")
-    model.add(cyl_y(28, 12, -250, -70, 200), "motor_pulley", BRONZE, "Wheel pulley")
+    model.add(box(980, 420, 18, 0, 0, 9), "base", FRAME, "Base")
+    model.add(box(18, 360, 420, -400, 0, 228), "column_l", STEEL, "Wheel column")
+    model.add(box(18, 360, 420, 400, 0, 228), "column_r", STEEL, "Wheel column")
+    # Wheel centres 280 mm. The lower blade run clears a 32 mm plate in the vise.
+    model.add(cyl_y(140, 22, -400, 0, 280), "wheel_l", DARK, "Blade wheel")
+    model.add(cyl_y(140, 22, 400, 0, 280), "wheel_r", DARK, "Blade wheel")
+    model.add(box(800, 2, 16, 0, 0, 420), "blade_top", ALLOY, "Band blade")
+    model.add(box(800, 2, 16, 0, 0, 140), "blade_cut", ALLOY, "Band blade, cutting run")
+    model.add(box(90, 70, 70, -120, 0, 110), "vise_fixed", STEEL, "Vise fixed jaw")
+    model.add(box(24, 70, 70, 40, 0, 110), "vise_moving", STEEL, "Vise moving jaw")
+    model.add(cyl_x(10, 90, 80, 0, 110), "vise_screw", BRONZE, "Vise screw")
+    model.add(cyl_x(28, 14, 130, 0, 110), "vise_wheel", DARK, "Vise handwheel")
+    model.add(cyl_x(50, 90, -400, -140, 90), "motor", DARK, "Drive motor")
+    model.add(cyl_y(36, 14, -400, -90, 280), "motor_pulley", BRONZE, "Wheel pulley")
     return model
 
 
@@ -69,56 +69,55 @@ def build_lathe() -> Model:
         "Bench lathe",
         [
             "The only machine tool. It turns, bores, drills from the tailstock, taps, and winds the springs on a mandrel.",
-            "Work is 6061 bar to 40 mm and steel rod to 8 mm. Swing is 160 mm. Between centres is 350 mm.",
-            "A roughing cut in 6061, 1 mm deep at 0.2 mm per rev, is about 150 N. The bed is a box 160 by 90 mm so that cut does not move the tool by a useful amount.",
-            "Spindle is 32 mm, front bearing close to the chuck, rear bearing 100 mm behind it. The overhang to the chuck face is about 80 mm.",
+            "Swing is 360 mm so the 340 mm reel flange and the 210 mm cutter drum clear the bed. Between centres is 560 mm so the 480 mm mast tube and the 470 mm dredge axle fit.",
+            "A roughing cut in 6061, 1 mm deep at 0.2 mm per rev, is about 150 N. The bed is a box 280 by 140 mm so that cut does not move the tool by a useful amount.",
+            "Spindle is 40 mm, front bearing close to the chuck, rear bearing 120 mm behind it.",
             "Rough turn, leave 0.5 mm, heat treat, then finish the diameters that mate: module outside, bearing seats, drum bore.",
         ],
         [
-            ("Swing", "160 mm"),
-            ("Between centres", "350 mm"),
-            ("Spindle", "32 mm, bearings 100 mm apart"),
-            ("Bed", "Box 160 × 90 mm, two ways"),
-            ("Design cut", "1 mm × 0.2 mm/rev, about 150 N in 6061"),
-            ("Speeds", "Belt, 400 to 1600 rpm"),
+            ("Swing", "360 mm"),
+            ("Between centres", "560 mm"),
+            ("Spindle", "40 mm, bearings 120 mm apart"),
+            ("Bed", "Box 280 x 140 mm, two ways"),
+            ("Design cut", "1 mm x 0.2 mm/rev, about 150 N in 6061"),
+            ("Speeds", "Belt, 200 to 1200 rpm"),
         ],
     )
-    model.add(box(760, 180, 90, 0, 0, 45), "bed", FRAME, "Bed box")
-    model.add(box(700, 22, 18, 10, 48, 99), "way_front", STEEL, "Front way")
-    model.add(box(700, 22, 18, 10, -48, 99), "way_rear", STEEL, "Rear way")
-    model.add(box(80, 160, 40, -300, 0, 20), "foot_l", FRAME, "Headstock foot")
-    model.add(box(80, 160, 40, 300, 0, 20), "foot_r", FRAME, "Tailstock foot")
-    # Headstock. Centre height 160 mm, so a 40 mm bar clears the ways.
-    model.add(box(150, 140, 120, -250, 0, 150), "headstock", STEEL, "Headstock")
-    model.add(cyl_x(16, 170, -250, 0, 160), "spindle", ALLOY, "Spindle")
-    model.add(cyl_x(26, 16, -190, 0, 160), "bearing_front", BRONZE, "Front bearing")
-    model.add(cyl_x(26, 16, -290, 0, 160), "bearing_rear", BRONZE, "Rear bearing")
-    model.add(cyl_x(50, 36, -150, 0, 160), "chuck", DARK, "Three-jaw chuck")
+    model.add(box(1120, 280, 140, 0, 0, 70), "bed", FRAME, "Bed box")
+    model.add(box(1000, 28, 22, 10, 70, 151), "way_front", STEEL, "Front way")
+    model.add(box(1000, 28, 22, 10, -70, 151), "way_rear", STEEL, "Rear way")
+    model.add(box(100, 260, 50, -480, 0, 25), "foot_l", FRAME, "Headstock foot")
+    model.add(box(100, 260, 50, 480, 0, 25), "foot_r", FRAME, "Tailstock foot")
+    # Centre height 340 mm. Swing 360 mm then clears the bed top at 140 mm.
+    # Chuck face at -278 mm and tailstock centre at +282 mm: 560 mm between centres.
+    model.add(box(180, 200, 200, -400, 0, 270), "headstock", STEEL, "Headstock")
+    model.add(cyl_x(20, 240, -400, 0, 340), "spindle", ALLOY, "Spindle")
+    model.add(cyl_x(32, 18, -320, 0, 340), "bearing_front", BRONZE, "Front bearing")
+    model.add(cyl_x(32, 18, -440, 0, 340), "bearing_rear", BRONZE, "Rear bearing")
+    model.add(cyl_x(70, 44, -300, 0, 340), "chuck", DARK, "Three-jaw chuck")
     for i, ang in enumerate((90, 210, 330)):
         rad = math.radians(ang)
         model.add(
-            box(18, 14, 16, -128, 28 * math.cos(rad), 160 + 28 * math.sin(rad)),
+            box(22, 16, 20, -268, 40 * math.cos(rad), 340 + 40 * math.sin(rad)),
             f"jaw_{i}",
             STEEL,
             "Chuck jaw",
         )
-    model.add(cyl_x(36, 14, -330, 0, 160), "spindle_pulley", BRONZE, "Spindle pulley")
-    model.add(cyl_x(42, 80, -250, 0, 52), "motor", DARK, "Spindle motor")
-    model.add(box(18, 8, 110, -250, 0, 100), "belt", RUBBER, "Drive belt")
-    # Carriage.
-    model.add(box(130, 160, 22, 20, 0, 119), "saddle", ALLOY, "Saddle")
-    model.add(box(70, 18, 70, 20, -88, 80), "apron", STEEL, "Apron")
-    model.add(cyl_x(18, 10, 20, -100, 70), "traverse_wheel", DARK, "Traverse handwheel")
-    model.add(box(80, 100, 16, 20, 10, 138), "cross_slide", ALLOY, "Cross slide")
-    model.add(cyl_y(14, 8, 20, 70, 146), "cross_wheel", DARK, "Cross-slide handwheel")
-    model.add(box(36, 36, 28, 20, 0, 160), "tool_post", STEEL, "Tool post")
-    model.add(box(70, 8, 8, 55, 0, 160), "tool", BRONZE, "Turning tool")
-    # Leadscrew and tailstock.
-    model.add(cyl_x(8, 560, 20, -78, 70), "leadscrew", BRONZE, "Leadscrew")
-    model.add(box(110, 100, 90, 250, 0, 155), "tailstock", STEEL, "Tailstock")
-    model.add(cyl_x(12, 80, 200, 0, 160), "quill", ALLOY, "Tailstock quill")
-    model.add(cyl_x(28, 12, 310, 0, 160), "tail_wheel", DARK, "Tailstock handwheel")
-    model.add(cyl_x(6, 30, 155, 0, 160), "centre", STEEL, "Tailstock centre")
+    model.add(cyl_x(46, 16, -510, 0, 340), "spindle_pulley", BRONZE, "Spindle pulley")
+    model.add(cyl_x(52, 100, -400, 0, 70), "motor", DARK, "Spindle motor")
+    model.add(box(22, 10, 200, -400, 0, 190), "belt", RUBBER, "Drive belt")
+    model.add(box(160, 240, 28, 20, 0, 176), "saddle", ALLOY, "Saddle")
+    model.add(box(80, 22, 90, 20, -130, 120), "apron", STEEL, "Apron")
+    model.add(cyl_x(22, 12, 20, -150, 110), "traverse_wheel", DARK, "Traverse handwheel")
+    model.add(box(100, 140, 20, 20, 16, 200), "cross_slide", ALLOY, "Cross slide")
+    model.add(cyl_y(16, 10, 20, 100, 210), "cross_wheel", DARK, "Cross-slide handwheel")
+    model.add(box(44, 44, 36, 20, 0, 230), "tool_post", STEEL, "Tool post")
+    model.add(box(80, 10, 10, 60, 0, 340), "tool", BRONZE, "Turning tool")
+    model.add(cyl_x(10, 900, 20, -110, 110), "leadscrew", BRONZE, "Leadscrew")
+    model.add(box(140, 160, 160, 420, 0, 270), "tailstock", STEEL, "Tailstock")
+    model.add(cyl_x(16, 110, 340, 0, 340), "quill", ALLOY, "Tailstock quill")
+    model.add(cyl_x(34, 14, 500, 0, 340), "tail_wheel", DARK, "Tailstock handwheel")
+    model.add(cyl_x(8, 40, 282, 0, 340), "centre", STEEL, "Tailstock centre")
     return model
 
 
@@ -129,6 +128,7 @@ def build_furnace() -> Model:
         "Heat-treatment furnace",
         [
             "One chamber does the three cycles this route actually runs. Door shown open.",
+            "Chamber 700 x 460 x 180 mm. The largest hull blank is 640 x 400 x 150 mm. The earlier 200 x 160 x 140 mm chamber could not take that hull.",
             "6061 solution: 530 °C, 45 min for these sections, then into the quench tank in under 15 s.",
             "6061 age, after the quench: 177 °C, 8 h, then air cool. Finish-turn the mating diameters after this, not before.",
             "Music wire, ASTM A228, after coiling: 232 °C, 30 min, air cool. Check the 15 N arm force after this cycle, because the coil moves.",
@@ -136,7 +136,7 @@ def build_furnace() -> Model:
             "Walls are 70 mm insulating firebrick inside a steel skin. Elements are Kanthal, in grooves on both side walls.",
         ],
         [
-            ("Chamber", "200 × 160 × 140 mm"),
+            ("Chamber", "700 × 460 × 180 mm"),
             ("Wall", "70 mm firebrick"),
             ("Tmax", "650 °C"),
             ("Solution", "530 °C, 45 min"),
@@ -147,30 +147,27 @@ def build_furnace() -> Model:
     )
     # Outer skin and insulation. Door faces +Y so the front view looks into the chamber.
     # The plinth sits on z=0. Earlier coordinates floated the whole furnace 84 mm up.
-    model.add(box(480, 420, 12, 0, 0, 6), "plinth", FRAME, "Plinth")
-    model.add(shell_box(460, 400, 340, 0, 0, 182, wall=3), "case", STEEL, "Outer case")
-    model.add(box(70, 380, 300, -185, -10, 176), "insul_l", ALLOY, "Firebrick wall")
-    model.add(box(70, 380, 300, 185, -10, 176), "insul_r", ALLOY, "Firebrick wall")
-    model.add(box(300, 70, 300, 0, -155, 176), "insul_back", ALLOY, "Firebrick back")
-    model.add(box(300, 300, 70, 0, -10, 291), "insul_roof", ALLOY, "Firebrick roof")
-    model.add(box(300, 300, 40, 0, -10, 76), "hearth", DARK, "Hearth")
-    # Elements: coils suggested by short rods in the side grooves.
-    for side, x in (("l", -145), ("r", 145)):
-        for i in range(6):
-            model.add(cyl_y(4, 140, x, -10, 116 + i * 22), f"element_{side}_{i}", BRONZE, "Kanthal element")
-    model.add(box(180, 140, 8, 0, -10, 106), "tray", STEEL, "Charge tray")
-    model.add(cyl_z(3, 80, 40, -10, 316), "tc_control", SENSOR, "Control thermocouple")
-    model.add(cyl_z(3, 80, -40, -10, 316), "tc_cutout", SENSOR, "Cut-out thermocouple")
-    # Door swung to the +X side, insulation plug visible.
-    door = box(12, 220, 200, 250, 160, 176)
-    plug = box(50, 180, 160, 250, 130, 176)
+    model.add(box(900, 640, 16, 0, 0, 8), "plinth", FRAME, "Plinth")
+    model.add(shell_box(860, 600, 380, 0, 0, 206, wall=3), "case", STEEL, "Outer case")
+    model.add(box(70, 560, 340, -385, -10, 196), "insul_l", ALLOY, "Firebrick wall")
+    model.add(box(70, 560, 340, 385, -10, 196), "insul_r", ALLOY, "Firebrick wall")
+    model.add(box(700, 70, 340, 0, -255, 196), "insul_back", ALLOY, "Firebrick back")
+    model.add(box(700, 460, 70, 0, -10, 351), "insul_roof", ALLOY, "Firebrick roof")
+    model.add(box(700, 460, 40, 0, -10, 96), "hearth", DARK, "Hearth")
+    for side, x in (("l", -340), ("r", 340)):
+        for i in range(8):
+            model.add(cyl_y(5, 420, x, -10, 130 + i * 24), f"element_{side}_{i}", BRONZE, "Kanthal element")
+    model.add(box(660, 420, 10, 0, -10, 126), "tray", STEEL, "Charge tray")
+    model.add(cyl_z(3, 90, 80, -10, 376), "tc_control", SENSOR, "Control thermocouple")
+    model.add(cyl_z(3, 90, -80, -10, 376), "tc_cutout", SENSOR, "Cut-out thermocouple")
+    door = box(14, 480, 220, 470, 250, 196)
+    plug = box(50, 420, 170, 470, 210, 196)
     model.add(door, "door", STEEL, "Door, open")
     model.add(plug, "door_plug", ALLOY, "Door insulation")
-    model.add(cyl_z(8, 200, 250, 250, 176), "hinge", BRONZE, "Door hinge")
-    # Control cabinet.
-    model.add(box(90, 70, 160, 300, -80, 116), "cabinet", FRAME, "Control cabinet")
-    model.add(box(50, 4, 28, 300, -44, 156), "pid", LENS, "Temperature controller")
-    model.add(cyl_y(8, 8, 300, -42, 106), "switch", DARK, "Mains switch")
+    model.add(cyl_z(10, 220, 470, 470, 196), "hinge", BRONZE, "Door hinge")
+    model.add(box(110, 80, 180, 520, -160, 130), "cabinet", FRAME, "Control cabinet")
+    model.add(box(60, 4, 32, 520, -118, 176), "pid", LENS, "Temperature controller")
+    model.add(cyl_y(8, 8, 520, -116, 120), "switch", DARK, "Mains switch")
     return model
 
 
@@ -181,30 +178,30 @@ def build_quench() -> Model:
         "Quench tank",
         [
             "Sits at the furnace door. The part leaves 530 °C and is under the water in under 15 s.",
-            "Water starts below 27 °C. Eighteen litres is enough that one tray of these parts does not flash the surface.",
+            "Water starts below 27 °C. The tank holds the furnace basket and the 640 mm hull. About 170 litres. The earlier 18 litre tank could not take that hull.",
             "The paddle breaks the vapour film. A still quench of a hot tray makes a soft skin and a hard core.",
             "Basket is stainless. It goes into the furnace with the parts, so the transfer is the basket, not a pair of tongs hunting for parts.",
             "After the quench the parts are in the W temper. Age them the same day. Do not leave them overnight on the bench.",
         ],
         [
-            ("Tank", "400 × 300 × 320 mm, open"),
-            ("Charge", "18 litres, water"),
+            ("Tank", "820 × 540 × 420 mm, open"),
+            ("Charge", "About 170 litres, water"),
             ("Start temperature", "Below 27 °C"),
             ("Transfer", "Under 15 s from the furnace door"),
             ("Agitation", "Paddle, continuous during the quench"),
             ("Basket", "Stainless, same tray that sat on the hearth"),
         ],
     )
-    model.add(shell_box(400, 300, 320, 0, 0, 160, wall=4), "tank", STEEL, "Quench tank")
-    model.add(box(392, 292, 4, 0, 0, 280), "waterline", SENSOR, "Water line")
-    model.add(box(200, 150, 8, 0, 0, 80), "basket", ALLOY, "Quench basket")
-    model.add(box(8, 8, 180, -90, -65, 170), "basket_leg_a", ALLOY, "Basket leg")
-    model.add(box(8, 8, 180, 90, 65, 170), "basket_leg_b", ALLOY, "Basket leg")
-    model.add(cyl_z(6, 260, 140, 0, 200), "paddle_shaft", STEEL, "Agitator shaft")
-    model.add(box(70, 8, 40, 140, 0, 90), "paddle", DARK, "Agitator paddle")
-    model.add(cyl_z(22, 40, 140, 0, 350), "paddle_motor", DARK, "Agitator motor")
-    model.add(cyl_z(4, 120, -150, 100, 300), "thermometer", BRONZE, "Tank thermometer")
-    model.add(box(40, 30, 8, 0, 0, 330), "hook", BRONZE, "Basket hook")
+    model.add(shell_box(820, 540, 420, 0, 0, 210, wall=4), "tank", STEEL, "Quench tank")
+    model.add(box(812, 532, 4, 0, 0, 370), "waterline", SENSOR, "Water line")
+    model.add(box(680, 440, 10, 0, 0, 90), "basket", ALLOY, "Quench basket")
+    model.add(box(10, 10, 240, -300, -190, 210), "basket_leg_a", ALLOY, "Basket leg")
+    model.add(box(10, 10, 240, 300, 190, 210), "basket_leg_b", ALLOY, "Basket leg")
+    model.add(cyl_z(8, 340, 300, 0, 250), "paddle_shaft", STEEL, "Agitator shaft")
+    model.add(box(90, 10, 50, 300, 0, 120), "paddle", DARK, "Agitator paddle")
+    model.add(cyl_z(26, 46, 300, 0, 450), "paddle_motor", DARK, "Agitator motor")
+    model.add(cyl_z(4, 140, -340, 180, 390), "thermometer", BRONZE, "Tank thermometer")
+    model.add(box(50, 36, 10, 0, 0, 430), "hook", BRONZE, "Basket hook")
     return model
 
 

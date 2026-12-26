@@ -13,13 +13,15 @@ This is a design study. The machines have not been built or tested for this work
 - Personal site: https://punya-personal-site.vercel.app/inspection-robots/
 - Dataset: https://huggingface.co/datasets/punyajain/inspection-robots
 - Paper: `papers/inspection-robots-design-study.pdf`
+- Manufacturing route: `papers/manufacturing-route.pdf`
 
 ## What is here
 
 - `Inspection-Robot-Challenges.md` — survey and first-principles designs, compiled 14 December 2026.
-- `papers/inspection-robots-design-study.pdf` — public design-study paper, 25 December 2026.
+- `papers/inspection-robots-design-study.pdf` — public design-study paper, 25 December 2026, sheets revised 26 December 2026.
+- `papers/manufacturing-route.pdf` — stepwise route from wrought stock, 26 December 2026. Not a qualified process.
 - `cad/` — CadQuery source for the robots and the shop machines.
-- `cad/out/` — STEP, STL, PDF, PNG, DXF, FreeCAD, manifest, and the drawing index.
+- `cad/out/` — STEP, STL, PDF, PNG, DXF, FreeCAD, manifest, and the drawing index. Sheets are Revision C, 26 December 2026.
 
 ## Machines
 
@@ -57,6 +59,7 @@ CadQuery needs Python 3.12. From this folder:
 cad\.venv\Scripts\python.exe cad\build_all.py
 "C:\Program Files\FreeCAD 1.0\bin\freecadcmd.exe" cad\to_freecad.py
 cad\.venv\Scripts\python.exe papers\build_paper.py
+cad\.venv\Scripts\python.exe papers\build_route.py
 ```
 
 Rebuilding from the Python source overwrites the FreeCAD documents.

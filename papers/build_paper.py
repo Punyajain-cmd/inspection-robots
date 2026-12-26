@@ -257,7 +257,7 @@ def build():
     story.append(P("Indian Institute of Technology Madras", st["author"]))
     story.append(Spacer(1, 2 * mm))
     story.append(P(
-        "25 December 2026. Draft for public release. Not peer reviewed.",
+        "25 December 2026. Sheets revised 26 December 2026. Draft for public release. Not peer reviewed.",
         st["meta"],
     ))
 
@@ -477,9 +477,11 @@ def build():
     story.append(P(
         "Table 1 lists the measured axis-aligned envelopes of the layout solids on "
         "25 December 2026. These numbers are CAD bounding boxes. They are not weighed masses, "
-        "and they are not shop dimensions.",
+        "and they are not shop dimensions. Revision C of the sheets, 26 December 2026, "
+        "prints the measured solid beside the written target and keeps the full notes.",
         st["body"],
     ))
+    story.append(PageBreak())
     story.append(envelope_table(st))
     story.append(Spacer(1, 2 * mm))
     story.append(P(
@@ -508,6 +510,8 @@ def build():
         st,
     ))
     story.append(P(
+        "The stepwise route, the process list, the machine list, and the named layout "
+        "bodies are in papers/manufacturing-route.pdf. "
         "Build order, if these are built rather than only argued: Chainage, Elbow, Section, "
         "Bay or Diaphragm, Index, Sump-B then Sump-C, then Skin, Dredge, and Void. Sheath as "
         "a robot is last. Spend the same effort on whether the corridor can be fiber-instrumented.",

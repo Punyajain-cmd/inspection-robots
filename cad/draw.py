@@ -314,7 +314,7 @@ def render_sheet(model, pdf_path: Path, dxf_path: Path, png_path: Path | None = 
     ax.text(12, 16, "DESIGN LAYOUT  ·  NOT FOR MANUFACTURE", fontsize=7, va="center")
     ax.text(230, 38, f"Scale {scale_label}", fontsize=8, va="center")
     ax.text(230, 26, "Units: mm", fontsize=7, va="center")
-    ax.text(230, 16, "Rev B    2026-12-25", fontsize=7, va="center")
+    ax.text(230, 16, "Rev C    2026-12-26", fontsize=7, va="center")
     ax.text(300, 38, "Sheet 1 of 1", fontsize=7, va="center")
     _projection_symbol(ax, 300, 18)
 
@@ -323,7 +323,7 @@ def render_sheet(model, pdf_path: Path, dxf_path: Path, png_path: Path | None = 
     ax.text(nx, PAGE_H - 16, "PICTORIAL", fontsize=7)
     try:
         img = _iso(model)
-        ax_iso = fig.add_axes([0.812, 0.74, 0.165, 0.18])
+        ax_iso = fig.add_axes([0.812, 0.78, 0.165, 0.14])
         ax_iso.imshow(img)
         ax_iso.axis("off")
     except Exception:
@@ -331,28 +331,38 @@ def render_sheet(model, pdf_path: Path, dxf_path: Path, png_path: Path | None = 
 
     import textwrap
 
-    y = 208
+    y = 228
     ax.text(nx, y, "DESIGN DATA", fontsize=7, fontweight="bold", va="top")
-    y -= 9
+    y -= 8
+    spec_rows = [("Measured solid", f"{length:.0f} x {width:.0f} x {height:.0f} mm")]
     for key, val in model.spec_rows:
-        lines = textwrap.wrap(f"{key}:  {val}", width=36)
-        if y - 5.8 * len(lines) < 118:
-            break
+        label = "Written target" if key == "Envelope" else key
+        spec_rows.append((label, val))
+    for key, val in spec_rows:
+        lines = textwrap.wrap(f"{key}:  {val}", width=38)
         for line in lines:
-            ax.text(nx, y, line, fontsize=5.5, va="top")
-            y -= 5.8
-        y -= 1.6
+            ax.text(nx, y, line, fontsize=5.2, va="top")
+            y -= 5.4
+        y -= 1.2
     y -= 2
-    if y > 78:
-        ax.text(nx, y, "NOTES", fontsize=7, fontweight="bold", va="top")
-        y -= 8
-        for i, note in enumerate(model.notes, start=1):
-            lines = textwrap.wrap(f"{i}  {note}", width=38)
-            if y - 5.6 * len(lines) < 50:
-                break
-            for line in lines:
-                ax.text(nx, y, line, fontsize=5.1, va="top")
-                y -= 5.6
+    ax.text(nx, y, "NOTES", fontsize=7, fontweight="bold", va="top")
+    y -= 7.5
+    note_lines = []
+    for i, note in enumerate(model.notes, start=1):
+        note_lines.extend(textwrap.wrap(f"{i}  {note}", width=40))
+        note_lines.append("")
+    if note_lines and note_lines[-1] == "":
+        note_lines.pop()
+    floor = 52
+    leading = 5.0
+    size = 4.8
+    if note_lines:
+        leading = min(5.0, max(3.6, (y - floor) / len(note_lines)))
+        size = 4.8 if leading >= 4.4 else 4.4
+    for line in note_lines:
+        if line:
+            ax.text(nx, y, line, fontsize=size, va="top")
+        y -= leading
 
     fig.savefig(pdf_path, dpi=140)
     if png_path is not None:
@@ -413,7 +423,7 @@ def render_index(rows, pdf_path: Path):
     ax.text(
         16,
         262,
-        "Parametric layout models for the ten challenges. Revision B, 25 Dec 2026. First-angle projection, millimetres.",
+        "Parametric layout models for the ten challenges. Revision C, 26 Dec 2026. First-angle projection, millimetres.",
         fontsize=8,
     )
     ax.text(

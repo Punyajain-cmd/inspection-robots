@@ -11,10 +11,12 @@ from pathlib import Path
 import cadquery as cq
 
 from draw import render_index, render_sheet
+from expansion import BUILDERS as EXPANSION_BUILDERS
 from machines import BUILDERS as MACHINE_BUILDERS
 from robots import BUILDERS as ROBOT_BUILDERS
+from support import BUILDERS as SUPPORT_BUILDERS
 
-BUILDERS = ROBOT_BUILDERS + MACHINE_BUILDERS
+BUILDERS = ROBOT_BUILDERS + EXPANSION_BUILDERS + SUPPORT_BUILDERS + MACHINE_BUILDERS
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out"

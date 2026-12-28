@@ -1,0 +1,128 @@
+{
+  "survey_id": "SIM-0007",
+  "asset_id": "SIM-ASSET-001",
+  "robot": "Section",
+  "length_m": 60.0,
+  "records": [
+    {
+      "asset_id": "SIM-ASSET-001",
+      "chainage_m": 6.526,
+      "uncertainty_m": 0.047,
+      "timestamp": "2026-12-28T09:00:43.333333+00:00",
+      "sensor": "camera",
+      "value": 3.44,
+      "unit": "mm",
+      "calibration": {
+        "sensor_id": "CAM-SIM-01",
+        "calibrated_on": "2026-12-01",
+        "valid_days": 365,
+        "reference": "simulated reference target"
+      },
+      "code": "CRK",
+      "severity": 5,
+      "clock": 3.5,
+      "note": "",
+      "simulated": true
+    },
+    {
+      "asset_id": "SIM-ASSET-001",
+      "chainage_m": 11.097,
+      "uncertainty_m": 0.102,
+      "timestamp": "2026-12-28T09:01:13.333333+00:00",
+      "sensor": "camera",
+      "value": 2.74,
+      "unit": "mm",
+      "calibration": {
+        "sensor_id": "CAM-SIM-01",
+        "calibrated_on": "2026-12-01",
+        "valid_days": 365,
+        "reference": "simulated reference target"
+      },
+      "code": "CRK",
+      "severity": 4,
+      "clock": 5.1,
+      "note": "",
+      "simulated": true
+    },
+    {
+      "asset_id": "SIM-ASSET-001",
+      "chainage_m": 20.43,
+      "uncertainty_m": 0.071,
+      "timestamp": "2026-12-28T09:02:16.666667+00:00",
+      "sensor": "camera",
+      "value": 2.8,
+      "unit": "mm",
+      "calibration": {
+        "sensor_id": "CAM-SIM-01",
+        "calibrated_on": "2026-12-01",
+        "valid_days": 365,
+        "reference": "simulated reference target"
+      },
+      "code": "CRK",
+      "severity": 4,
+      "clock": 7.1,
+      "note": "",
+      "simulated": true
+    },
+    {
+      "asset_id": "SIM-ASSET-001",
+      "chainage_m": 22.942,
+      "uncertainty_m": 0.107,
+      "timestamp": "2026-12-28T09:02:33.333333+00:00",
+      "sensor": "camera",
+      "value": 0.29,
+      "unit": "mm",
+      "calibration": {
+        "sensor_id": "CAM-SIM-01",
+        "calibrated_on": "2026-12-01",
+        "valid_days": 365,
+        "reference": "simulated reference target"
+      },
+      "code": "CRK",
+      "severity": 2,
+      "clock": 8.4,
+      "note": "",
+      "simulated": true
+    },
+    {
+      "asset_id": "SIM-ASSET-001",
+      "chainage_m": 32.892,
+      "uncertainty_m": 0.08,
+      "timestamp": "2026-12-28T09:03:40+00:00",
+      "sensor": "camera",
+      "value": 1.47,
+      "unit": "mm",
+      "calibration": {
+        "sensor_id": "CAM-SIM-01",
+        "calibrated_on": "2026-12-01",
+        "valid_days": 365,
+        "reference": "simulated reference target"
+      },
+      "code": "CRK",
+      "severity": 4,
+      "clock": 10.6,
+      "note": "",
+      "simulated": true
+    },
+    {
+      "asset_id": "SIM-ASSET-001",
+      "chainage_m": 39.599,
+      "uncertainty_m": 0.11,
+      "timestamp": "2026-12-28T09:04:23.333333+00:00",
+      "sensor": "camera",
+      "value": 2.72,
+      "unit": "mm",
+      "calibration": {
+        "sensor_id": "CAM-SIM-01",
+        "calibrated_on": "2026-12-01",
+        "valid_days": 365,
+        "reference": "simulated reference target"
+      },
+      "code": "CRK",
+      "severity": 4,
+      "clock": 0.6,
+      "note": "",
+      "simulated": true
+    }
+  ]
+}

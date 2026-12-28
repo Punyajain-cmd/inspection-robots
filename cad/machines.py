@@ -111,8 +111,9 @@ def build_lathe() -> Model:
     model.add(cyl_x(22, 12, 20, -150, 110), "traverse_wheel", DARK, "Traverse handwheel")
     model.add(box(100, 140, 20, 20, 16, 200), "cross_slide", ALLOY, "Cross slide")
     model.add(cyl_y(16, 10, 20, 100, 210), "cross_wheel", DARK, "Cross-slide handwheel")
-    model.add(box(44, 44, 36, 20, 0, 230), "tool_post", STEEL, "Tool post")
-    model.add(box(80, 10, 10, 60, 0, 400), "tool", BRONZE, "Turning tool")
+    model.add(box(70, 60, 160, 20, 50, 290), "tool_riser", STEEL, "Tool-post riser")
+    model.add(box(44, 44, 40, 20, 50, 390), "tool_post", STEEL, "Tool post")
+    model.add(box(10, 70, 10, 20, 20, 400), "tool", BRONZE, "Turning tool")
     model.add(cyl_x(10, 900, 20, -110, 110), "leadscrew", BRONZE, "Leadscrew")
     model.add(box(140, 160, 220, 420, 0, 300), "tailstock", STEEL, "Tailstock")
     model.add(cyl_x(16, 110, 340, 0, 400), "quill", ALLOY, "Tailstock quill")
@@ -272,6 +273,74 @@ def build_proof() -> Model:
     return model
 
 
+def build_brake() -> Model:
+    model = Model(
+        "brake",
+        "MF-07",
+        "Sheet press brake",
+        [
+            "Folds the sheet blanks of hulls, lids, and guards. The lathe cannot form a box.",
+            "Bed length 800 mm takes the 680 mm saw blank. Rated for 3 mm 6061 sheet.",
+            "Bend 6061 in the soft temper, before solution treatment and age, or it cracks at the bend.",
+            "Inside bend radius is at least two sheet thicknesses.",
+        ],
+        [
+            ("Bed length", "800 mm"),
+            ("Capacity", "3 mm 6061 sheet"),
+            ("Force", "About 150 kN, two hydraulic rams"),
+            ("Die", "V-die, 8 times sheet thickness"),
+            ("Sequence", "Bend soft, then heat treat"),
+        ],
+    )
+    model.add(box(1000, 500, 20, 0, 0, 10), "base", FRAME, "Base")
+    for side, x in (("l", -460), ("r", 460)):
+        model.add(box(40, 360, 1100, x, 0, 570), f"upright_{side}", STEEL, "Side frame")
+    model.add(box(960, 200, 120, 0, 0, 1060), "crown", STEEL, "Crown beam")
+    model.add(box(880, 120, 500, 0, 0, 270), "bed", FRAME, "Lower beam")
+    model.add(box(800, 60, 40, 0, 0, 540), "die", DARK, "V-die")
+    model.add(box(860, 80, 160, 0, 0, 760), "ram", ALLOY, "Ram")
+    model.add(box(800, 20, 80, 0, 0, 640), "punch", DARK, "Punch")
+    for side, x in (("l", -300), ("r", 300)):
+        model.add(cyl_z(40, 160, x, 0, 920), f"cyl_{side}", BRONZE, "Hydraulic ram")
+    model.add(box(700, 20, 20, 0, -120, 570), "backgauge", BRONZE, "Back gauge")
+    model.add(box(160, 120, 300, 0, -200, 170), "power", DARK, "Hydraulic power unit")
+    return model
+
+
+def build_weld() -> Model:
+    model = Model(
+        "weld",
+        "MF-08",
+        "Weld and fixture bench",
+        [
+            "Joins folded hull panels and frame members. TIG for aluminium and stainless.",
+            "A flat steel table with a grid of fixture holes holds the parts square while they are tacked.",
+            "Weld 6061 before the final heat treatment where the part fits the furnace, so the joint regains strength.",
+            "Fume extraction and a screen are part of the bench.",
+        ],
+        [
+            ("Table", "1200 x 800 mm, 20 mm steel"),
+            ("Process", "TIG, AC for aluminium"),
+            ("Fixtures", "Toggle clamps on a hole grid"),
+            ("Extraction", "Hood over the table"),
+            ("Gas", "Argon cylinder on the frame"),
+        ],
+    )
+    model.add(box(1200, 800, 20, 0, 0, 850), "table", STEEL, "Fixture table")
+    for i, (x, y) in enumerate(((-550, -350), (550, -350), (-550, 350), (550, 350))):
+        model.add(box(50, 50, 840, x, y, 420), f"leg_{i}", FRAME, "Table leg")
+    model.add(box(1100, 700, 12, 0, 0, 200), "shelf", FRAME, "Lower shelf")
+    model.add(box(400, 300, 300, -250, 0, 356), "welder", DARK, "TIG welder")
+    model.add(cyl_z(110, 1200, 740, -250, 600), "argon", ALLOY, "Argon cylinder")
+    model.add(box(1200, 12, 600, 0, -394, 1160), "screen", DARK, "Weld screen")
+    model.add(box(600, 400, 120, 0, -180, 1520), "hood", ALLOY, "Fume hood")
+    model.add(box(40, 40, 120, 0, -394, 1460), "hood_post", FRAME, "Hood post")
+    for i, x in enumerate((-300, 300)):
+        model.add(box(40, 80, 40, x, 100, 880), f"clamp_{i}", BRONZE, "Toggle clamp")
+    model.add(cyl_x(10, 160, 100, 250, 870), "torch", BRONZE, "TIG torch")
+    return model
+
+
 BUILDERS = [
     ("MF-01_saw", build_saw),
     ("MF-02_lathe", build_lathe),
@@ -279,4 +348,6 @@ BUILDERS = [
     ("MF-04_quench", build_quench),
     ("MF-05_spring_tool", build_spring_tool),
     ("MF-06_proof", build_proof),
+    ("MF-07_brake", build_brake),
+    ("MF-08_weld", build_weld),
 ]

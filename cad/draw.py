@@ -314,7 +314,7 @@ def render_sheet(model, pdf_path: Path, dxf_path: Path, png_path: Path | None = 
     ax.text(12, 16, "DESIGN LAYOUT  ·  NOT FOR MANUFACTURE", fontsize=7, va="center")
     ax.text(230, 38, f"Scale {scale_label}", fontsize=8, va="center")
     ax.text(230, 26, "Units: mm", fontsize=7, va="center")
-    ax.text(230, 16, "Rev E    2026-12-27", fontsize=7, va="center")
+    ax.text(230, 16, "Rev F    2026-12-28", fontsize=7, va="center")
     ax.text(300, 38, "Sheet 1 of 1", fontsize=7, va="center")
     _projection_symbol(ax, 300, 18)
 
@@ -323,6 +323,10 @@ def render_sheet(model, pdf_path: Path, dxf_path: Path, png_path: Path | None = 
     ax.text(nx, PAGE_H - 16, "PICTORIAL", fontsize=7)
     try:
         img = _iso(model)
+        if png_path is not None:
+            pictorial = Path(png_path).parent.parent / "pictorial"
+            pictorial.mkdir(parents=True, exist_ok=True)
+            plt.imsave(pictorial / Path(png_path).name, img)
         ax_iso = fig.add_axes([0.812, 0.78, 0.165, 0.14])
         ax_iso.imshow(img)
         ax_iso.axis("off")
@@ -412,41 +416,45 @@ def _write_dxf(path: Path, model, views, scale_label, length, width, height):
 
 
 def render_index(rows, pdf_path: Path):
-    fig = plt.figure(figsize=(PAGE_W / 25.4, PAGE_H / 25.4))
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, PAGE_W)
-    ax.set_ylim(0, PAGE_H)
-    ax.axis("off")
-    ax.add_patch(FancyBboxPatch((6, 6), PAGE_W - 12, PAGE_H - 12, boxstyle="square,pad=0", fill=False, lw=1.0))
-    ax.text(16, 276, "IR-00", fontsize=12, fontweight="bold")
-    ax.text(50, 276, "Drawing index — design layouts", fontsize=12)
-    ax.text(
-        16,
-        262,
-        "Parametric layout models for the ten challenges. Revision E, 27 Dec 2026. First-angle projection, millimetres.",
-        fontsize=8,
-    )
-    ax.text(
-        16,
-        252,
-        "Design assemblies: robots, and the shop machines that make them. Not shop drawings.",
-        fontsize=8,
-    )
+    from matplotlib.backends.backend_pdf import PdfPages
+
+    per_page = 30
+    pages = [rows[i : i + per_page] for i in range(0, len(rows), per_page)] or [[]]
     headers = ["Drawing", "Solid envelope (mm)", "Sheet scale", "File"]
     xs = [16, 150, 270, 310]
-    y = 236
-    for x, h in zip(xs, headers):
-        ax.text(x, y, h, fontsize=8, fontweight="bold")
-    y = 224
-    pitch = 6.6 if len(rows) > 24 else 8.2
-    size = 5.6 if len(rows) > 24 else 6.2
-    for row in rows:
-        ax.text(xs[0], y, row["number"] + "  " + row["title"], fontsize=size)
-        ax.text(xs[1], y, f"{row['length']:.0f} × {row['width']:.0f} × {row['height']:.0f}", fontsize=size)
-        ax.text(xs[2], y, row["scale"], fontsize=size)
-        ax.text(xs[3], y, row["file"], fontsize=size - 0.2)
-        y -= pitch
-        if y < 16:
-            break
-    fig.savefig(pdf_path, dpi=140)
-    plt.close(fig)
+    with PdfPages(pdf_path) as pdf:
+        for n, chunk in enumerate(pages, start=1):
+            fig = plt.figure(figsize=(PAGE_W / 25.4, PAGE_H / 25.4))
+            ax = fig.add_axes([0, 0, 1, 1])
+            ax.set_xlim(0, PAGE_W)
+            ax.set_ylim(0, PAGE_H)
+            ax.axis("off")
+            ax.add_patch(FancyBboxPatch((6, 6), PAGE_W - 12, PAGE_H - 12, boxstyle="square,pad=0", fill=False, lw=1.0))
+            ax.text(16, 276, "IR-00", fontsize=12, fontweight="bold")
+            ax.text(50, 276, "Drawing index — design layouts", fontsize=12)
+            ax.text(PAGE_W - 16, 276, f"Page {n} of {len(pages)}", fontsize=8, ha="right")
+            ax.text(
+                16,
+                262,
+                f"{len(rows)} parametric layout models. Revision F, 28 Dec 2026. First-angle projection, millimetres.",
+                fontsize=8,
+            )
+            ax.text(
+                16,
+                252,
+                "IR robots, FS field support, TR test rigs, MF shop machines. Design assemblies, not shop drawings.",
+                fontsize=8,
+            )
+            for x, h in zip(xs, headers):
+                ax.text(x, 236, h, fontsize=8, fontweight="bold")
+            y = 224
+            for row in chunk:
+                ax.text(xs[0], y, row["number"] + "  " + row["title"], fontsize=5.6)
+                ax.text(xs[1], y, f"{row['length']:.0f} × {row['width']:.0f} × {row['height']:.0f}", fontsize=5.6)
+                ax.text(xs[2], y, row["scale"], fontsize=5.6)
+                ax.text(xs[3], y, row["file"], fontsize=5.4)
+                y -= 6.6
+            pdf.savefig(fig, dpi=140)
+            plt.close(fig)
+
+

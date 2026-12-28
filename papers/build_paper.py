@@ -178,7 +178,7 @@ def header_footer(canvas, doc):
     canvas.setFont("Times-Italic", 8)
     canvas.setFillColor(colors.HexColor("#4b5563"))
     canvas.drawString(18 * mm, A4[1] - 12 * mm, "Inspection robots for confined infrastructure")
-    canvas.drawRightString(A4[0] - 18 * mm, A4[1] - 12 * mm, "Design study, 25 December 2026")
+    canvas.drawRightString(A4[0] - 18 * mm, A4[1] - 12 * mm, "Design study, Revision F, 28 December 2026")
     canvas.line(18 * mm, 12 * mm, A4[0] - 18 * mm, 12 * mm)
     canvas.setFont("Times-Roman", 8)
     canvas.drawString(18 * mm, 8 * mm, "Punya Malaiya Jain  ·  IIT Madras")
@@ -257,7 +257,7 @@ def build():
     story.append(P("Indian Institute of Technology Madras", st["author"]))
     story.append(Spacer(1, 2 * mm))
     story.append(P(
-        "25 December 2026. Sheets revised 27 December 2026, Revision E. Draft for public release. Not peer reviewed.",
+        "25 December 2026. Expanded 28 December 2026, Revision F. Draft for public release. Not peer reviewed.",
         st["meta"],
     ))
 
@@ -274,6 +274,8 @@ def build():
         "then drawn as parametric layout assemblies, with first-angle sheets, STEP, STL, DXF, "
         "and editable FreeCAD documents. A short shop route, from wrought stock to a finished "
         "part, is included because several of the small mechanisms are not catalogue items. "
+        "Revision F adds ten more machines, field-support equipment, test rigs, two shop "
+        "machines, and a software package for design checks, localization, and records. "
         "Nothing in this paper is a measured field result. No robot described here has been "
         "built or tested for this study. Vendor figures are vendor claims. Academic figures "
         "are labelled as published demonstrations, simulations, or proposals. Layout envelopes "
@@ -463,7 +465,45 @@ def build():
         st["body"],
     ))
 
-    story.append(P("4. Layout models and drawings", st["h1"]))
+    story.append(P("4. Revision F expansion", st["h1"]))
+    story.append(P(
+        "Three of the new machines draw tools the survey named but left out: Flood, an "
+        "imaging-sonar vehicle for a fully surcharged culvert; Probe, a towed GPR and "
+        "impact-echo sled for voids under a dry invert; and Riser, a caged flyer for vertical "
+        "ducts above about 400 mm. Seven more cover neighbouring assets that no earlier "
+        "machine fits.",
+        st["body"],
+    ))
+    story.append(bullets([
+        "IR-23 Flood. Near-neutral sonar vehicle, 410 x 332 x 226 mm.",
+        "IR-24 Probe. Towed void sled, 400 x 244 x 140 mm.",
+        "IR-25 Riser. Caged quadrotor, 320 mm cage.",
+        "IR-26 Shaft. Manhole scanner lowered through a 600 mm cover.",
+        "IR-27 Stack. Wall-press climber for isolated flues of 400 to 700 mm.",
+        "IR-28 Silo. Pendant hung from a silo roof hatch.",
+        "IR-29 Tower. Magnetic weld crawler for wind-turbine towers.",
+        "IR-30 Gallery. Tracked crack and seepage crawler for dam galleries.",
+        "IR-31 Bore. Camera sonde for well casings of 100 mm and up.",
+        "IR-32 Pile. Clamp crawler for round bridge piles of 300 to 500 mm.",
+    ], st["body"]))
+    story.extend(figure(
+        DRAW / "IR-23_flood.png",
+        "Figure 4. Flood, the surcharged-culvert sonar vehicle.",
+        st,
+    ))
+    story.append(P(
+        "Six field-support layouts, FS-01 to FS-06, cover a portal ramp, an operator console, "
+        "a manhole davit, a wash-down tray, the external hydraulic power pack for Sump-C, and "
+        "a recovery winch. Three test rigs, TR-01 to TR-03, are an elbow and tee course, an "
+        "adhesion rig, and a Chainage bench. The software package inspectkit implements the "
+        "design relations, the Chainage particle filter, the record format, a machine planner, "
+        "and a safety monitor. Its localization results are simulations. Details are in "
+        "Inspection-Robot-Expansion.md, engineering-calculations.pdf, and "
+        "operations-and-validation.pdf.",
+        st["body"],
+    ))
+
+    story.append(P("5. Layout models and drawings", st["h1"]))
     story.append(P(
         "Each named machine is a CadQuery assembly. The solid is exported as STEP and STL. "
         "The sheet is a first-angle A3 layout: front, top, right side, and a pictorial, with "
@@ -476,8 +516,8 @@ def build():
     ))
     story.append(P(
         "Table 1 lists the measured axis-aligned envelopes of the layout solids on "
-        "27 December 2026. These numbers are CAD bounding boxes. They are not weighed masses, "
-        "and they are not shop dimensions. Revision E of the sheets, 27 December 2026, "
+        "28 December 2026. These numbers are CAD bounding boxes. They are not weighed masses, "
+        "and they are not shop dimensions. Revision F of the sheets, 28 December 2026, "
         "prints the measured solid beside the written target and keeps the full notes.",
         st["body"],
     ))
@@ -486,11 +526,11 @@ def build():
     story.append(Spacer(1, 2 * mm))
     story.append(P(
         "Table 1. Measured layout envelopes. IR sheets are the inspection machines. "
-        "MF sheets are the shop machines in Section 5.",
+        "FS sheets are field support, TR sheets are test rigs, and MF sheets are the shop machines in Section 6.",
         st["caption"],
     ))
 
-    story.append(P("5. From wrought stock to a finished part", st["h1"]))
+    story.append(P("6. From wrought stock to a finished part", st["h1"]))
     story.append(P(
         "Raw material in this route means wrought stock, not ore. Bearings, motors, cameras, "
         "encoders, tether, music wire, and Kanthal stay bought. The shop machines exist because "
@@ -503,10 +543,12 @@ def build():
         "Furnace, MF-03, and quench tank, MF-04. One chamber, 700 x 460 x 240 mm, 70 mm firebrick, Tmax 650 C, two K-type thermocouples. The chamber takes the 640 x 400 x 150 mm hull blank and the 210 mm cutter drum. 6061 solution at 530 C for 45 min, quench in under 15 s into water below 27 C, about 170 litres, then age at 177 C for 8 h. Finish-turn mating diameters after age, not before. Music wire, ASTM A228, is stress-relieved at 232 C for 30 min, then the 15 N arm force is checked again.",
         "Spring mandrel, MF-05. Chucks in the lathe. Wire 0.8 mm, mandrel 4 mm.",
         "Calibration and pull stand, MF-06. Ten drum turns against a tape, then a dead pull with the robot powered off.",
+        "Press brake, MF-07. Folds up to 3 mm 6061 sheet on an 800 mm bed before heat treatment.",
+        "Weld and fixture bench, MF-08. TIG welding of folded panels and frames.",
     ], st["body"]))
     story.extend(figure(
         DRAW / "MF-03_furnace.png",
-        "Figure 4. Heat-treatment furnace. The cycles on the sheet are the cycles this route runs.",
+        "Figure 5. Heat-treatment furnace. The cycles on the sheet are the cycles this route runs.",
         st,
     ))
     story.append(P(
@@ -518,7 +560,7 @@ def build():
         st["body"],
     ))
 
-    story.append(P("6. Limitations", st["h1"]))
+    story.append(P("7. Limitations", st["h1"]))
     story.append(bullets([
         "No machine in this study has been built, weighed, or run in a culvert, tank, pipe, blade, or girder for this work.",
         "The drawings are design layouts. They are not manufacturing drawings and they are not for manufacture.",
@@ -529,10 +571,12 @@ def build():
         "Section stowed length measures 651 mm against a written about 650 mm. The difference is the layout solid, not a field measurement.",
         "Heat-treatment times and the 150 N lathe cut are design checks written on the sheets. They have not been confirmed on a built furnace or a built lathe.",
         "FreeCAD documents contain imported solids. A TechDraw view can remain incomplete until the document is opened and recomputed.",
+        "Sump-C's bounding-box diagonal exceeds a 600 mm round opening. Rounded corners or a folded pose are needed.",
+        "Software localization results come from a synthetic simulation.",
         "This draft has not been peer reviewed.",
     ], st["body"]))
 
-    story.append(P("7. Conclusion", st["h1"]))
+    story.append(P("8. Conclusion", st["h1"]))
     story.append(P(
         "The ten challenges separate cleanly once the surface, the defect, the access opening, "
         "and the atmosphere are written down. The resulting set is a family of machines and one "
@@ -547,6 +591,7 @@ def build():
     story.append(P("References", st["h1"]))
     refs = [
         "Inspection-Robot-Challenges.md, design survey compiled 14 December 2026, including the source list in its Section 14. Vendor pages describe vendor products.",
+        "Inspection-Robot-Expansion.md, Revision F companion, 28 December 2026.",
         "Rusu and Tatar, Applied Sciences 12(12):6191, 2022, adapting mechanisms for in-pipe robots.",
         "John and Shafeek, IOP Conf. Ser.: Mater. Sci. Eng. 1272:012016, 2022, pipe-robot review.",
         "Roh and Choi, in-pipe steering chapter, Intech.",

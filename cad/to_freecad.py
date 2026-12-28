@@ -120,8 +120,8 @@ def convert(stem: str, info: dict) -> None:
     _set_field(template, "title", info.get("title", stem))
     _set_field(template, "identification_number", info.get("number", ""))
     _set_field(template, "document_type", "Design assembly")
-    _set_field(template, "revision_index", "A")
-    _set_field(template, "date_of_issue", "2026-12-15")
+    _set_field(template, "revision_index", "F")
+    _set_field(template, "date_of_issue", "2026-12-28")
     _set_field(template, "scale", scale_label)
     _set_field(template, "part_material", "Per body")
     _set_field(template, "general_tolerances", "Design layout. Not for manufacture.")
@@ -171,7 +171,7 @@ def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     with open(MANIFEST, encoding="utf-8") as handle:
         rows = json.load(handle)["sheets"]
-    wanted = [arg for arg in sys.argv[1:] if arg.startswith("IR-") or arg.startswith("MF-")]
+    wanted = [arg for arg in sys.argv[1:] if arg.startswith(("IR-", "MF-", "FS-", "TR-"))]
     if wanted:
         rows = [row for row in rows if row["file"] in wanted]
     failures = []

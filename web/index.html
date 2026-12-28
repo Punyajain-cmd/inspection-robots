@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inspection robots for confined infrastructure · Punya Jain</title>
+    <meta name="description" content="Design study of inspection robots for culverts, tanks, pipes, blades, girders, ducts, manholes, and wells. Layout CAD, drawings, a shop route, and design software." />
+    <meta name="author" content="Punya Malaiya Jain" />
+    <base href="/" />
+    <link rel="canonical" href="https://inspection-robots.vercel.app/" />
+    <style>
+      :root { color-scheme: light; --ink: #1c2430; --muted: #5b6573; --line: #d7dde4; --accent: #1d4e89; --bg: #f6f4ef; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+      header { background: #1c2430; color: #fff; padding: 40px 20px 32px; }
+      header .wrap h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.12; margin: 6px 0 10px; max-width: 760px; }
+      header p { margin: 0; max-width: 720px; color: #d5dbe3; }
+      .kicker { letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; color: #9fb3cc !important; }
+      .stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+      .stat { background: rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 16px; min-width: 120px; }
+      .stat b { display: block; font-size: 1.5rem; }
+      .stat span { font-size: 13px; color: #c3ccd8; }
+      nav { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
+      nav .wrap { display: flex; gap: 18px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; white-space: nowrap; }
+      nav a { text-decoration: none; font-size: 14px; font-weight: 600; }
+      .wrap { max-width: 1100px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+      main { padding-bottom: 64px; }
+      section { padding-top: 28px; scroll-margin-top: 48px; }
+      h2 { margin: 0 0 12px; font-size: 1.4rem; }
+      h3 { margin: 0 0 8px; font-size: 1.05rem; }
+      a { color: var(--accent); }
+      .note { background: #fff; border-left: 4px solid var(--accent); padding: 12px 14px; margin: 20px 0 0; }
+      .docs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+      .doc { display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px; text-decoration: none; color: var(--ink); }
+      .doc:hover { border-color: var(--accent); }
+      .doc b { color: var(--accent); display: block; }
+      .doc span { font-size: 13px; color: var(--muted); }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+      button.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px; color: var(--ink); }
+      button.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      input, select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #b8c1cc; border-radius: 6px; background: #fff; color: var(--ink); width: 100%; }
+      .toolbar input { width: 220px; margin-left: auto; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+      .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; cursor: pointer; text-align: left; font: inherit; color: var(--ink); display: flex; flex-direction: column; }
+      .card:hover, .card:focus-visible { border-color: var(--accent); outline: none; box-shadow: 0 2px 10px rgba(29,78,137,0.15); }
+      .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+      .card .num { font-size: 12px; font-weight: 700; color: var(--accent); }
+      .card .title { font-weight: 600; font-size: 14px; line-height: 1.3; margin: 2px 0 4px; }
+      .card .env { font-size: 12px; color: var(--muted); margin-top: auto; }
+      .tag { font-size: 11px; background: #e6eef8; color: var(--accent); border-radius: 4px; padding: 1px 6px; margin-left: 6px; }
+      .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+      .panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+      .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+      label { font-size: 13px; color: var(--muted); display: block; }
+      label.check { display: flex; gap: 8px; align-items: center; }
+      label.check input { width: auto; }
+      .result { background: #f1f4f8; border-radius: 6px; padding: 10px 12px; font-size: 14px; }
+      .result b.big { font-size: 1.3rem; }
+      .bad { color: #a12b2b; }
+      .good { color: #1f6b3a; }
+      canvas { width: 100%; height: 260px; display: block; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+      .legend { font-size: 13px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; margin: 8px 0; }
+      .legend i { display: inline-block; width: 12px; height: 3px; vertical-align: middle; margin-right: 5px; }
+      button.action { background: var(--accent); color: #fff; border: 0; border-radius: 6px; padding: 8px 16px; font: inherit; cursor: pointer; }
+      dialog { border: 0; border-radius: 10px; padding: 0; width: min(720px, 94vw); max-height: 90vh; }
+      dialog::backdrop { background: rgba(20, 26, 34, 0.55); }
+      .dlg { padding: 20px; }
+      .dlg img { width: 100%; max-height: 280px; object-fit: contain; }
+      .dlg table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+      .dlg th, .dlg td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .dlg th { width: 38%; color: var(--muted); font-weight: 600; }
+      .close { float: right; border: 0; background: none; font-size: 24px; cursor: pointer; line-height: 1; }
+      pre { background: #1c2430; color: #e5e9ef; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+      ul.tight { margin: 6px 0; padding-left: 20px; }
+      .muted { color: var(--muted); font-size: 14px; }
+      @media (max-width: 560px) { .toolbar input { width: 100%; margin-left: 0; } .fields { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <p class="kicker">Design study · Revision F · 28 December 2026 · IIT Madras</p>
+        <h1>Inspection robots for confined infrastructure</h1>
+        <p>Separate machines for culverts, tanks, pipes, blades, girders, ducts, manholes, wells, and piles, with layout CAD, a shop route, and design software. By Punya Malaiya Jain.</p>
+        <div class="stats" id="stats"></div>
+      </div>
+    </header>
+    <nav aria-label="Sections">
+      <div class="wrap">
+        <a href="#documents" data-jump>Documents</a>
+        <a href="#layouts" data-jump>Layouts</a>
+        <a href="#planner" data-jump>Planner</a>
+        <a href="#calculators" data-jump>Calculators</a>
+        <a href="#chainage" data-jump>Chainage</a>
+        <a href="#software" data-jump>Software</a>
+        <a href="#limits" data-jump>Limits</a>
+      </div>
+    </nav>
+    <main class="wrap">
+      <p class="note">This is a design study. The machines have not been built or tested for this work. The drawings are design layouts, not shop drawings. Vendor numbers in the survey are vendor claims, and the localization results are simulations.</p>
+
+      <section id="documents">
+        <h2>Read and download</h2>
+        <div class="docs">
+          <a class="doc" href="inspection-robots-design-study.pdf"><b>Design-study paper</b><span>The challenges, the machines, and the layout set</span></a>
+          <a class="doc" href="Inspection-Robot-Challenges.md"><b>Survey and designs</b><span>Ten challenges and the original machines</span></a>
+          <a class="doc" href="Inspection-Robot-Expansion.md"><b>Expansion</b><span>Ten new machines, field support, and test rigs</span></a>
+          <a class="doc" href="manufacturing-route.pdf"><b>Manufacturing route</b><span>From wrought stock to a finished machine</span></a>
+          <a class="doc" href="engineering-calculations.pdf"><b>Engineering calculations</b><span>Traction, tether drag, access fit, and simulation</span></a>
+          <a class="doc" href="operations-and-validation.pdf"><b>Operations and validation</b><span>Fleet, survey sequence, safety, and test plan</span></a>
+          <a class="doc" href="https://github.com/Punyajain-cmd/inspection-robots"><b>GitHub repository</b><span>CAD source, STEP, FreeCAD, and software</span></a>
+          <a class="doc" href="https://huggingface.co/datasets/punyajain/inspection-robots"><b>Hugging Face dataset</b><span>The complete project archive</span></a>
+          <a class="doc" href="https://punyajain.vercel.app/" id="portfolio"><b>Portfolio</b><span>Other projects</span></a>
+        </div>
+      </section>
+
+      <section id="layouts">
+        <h2>Layout gallery</h2>
+        <p class="muted">Select a layout to see its design data, notes, and drawing sheet. Envelopes are CAD bounding boxes in millimetres.</p>
+        <div class="toolbar" id="filters">
+          <button class="chip" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" data-f="IR" aria-pressed="false">Robots</button>
+          <button class="chip" data-f="new" aria-pressed="false">New in Revision F</button>
+          <button class="chip" data-f="FS" aria-pressed="false">Field support</button>
+          <button class="chip" data-f="TR" aria-pressed="false">Test rigs</button>
+          <button class="chip" data-f="MF" aria-pressed="false">Shop machines</button>
+          <input type="search" id="search" placeholder="Search layouts" aria-label="Search layouts" />
+        </div>
+        <p class="muted" id="count" aria-live="polite"></p>
+        <div class="grid" id="grid"></div>
+        <p style="text-align:center"><button class="action" id="more" type="button" hidden></button></p>
+      </section>
+
+      <section id="planner">
+        <h2>Machine planner</h2>
+        <div class="panels">
+          <form class="panel" id="plan-form">
+            <h3>Asset</h3>
+            <div class="fields">
+              <label>Asset type<select name="kind" id="kind"></select></label>
+              <label>Water<select name="water"><option value="dry">Dry</option><option value="wet">Wet</option><option value="flooded">Flooded</option></select></label>
+              <label>Access opening (mm)<input name="access" type="number" min="1" value="600" /></label>
+              <label>Length (m)<input name="span" type="number" min="1" value="100" /></label>
+              <label>Defect<select name="defect" id="defect"><option value="">Any</option></select></label>
+              <label>90° bends<input name="bends" type="number" min="0" value="0" /></label>
+              <label class="check"><input name="hazardous" type="checkbox" /> Hazardous atmosphere</label>
+              <label class="check"><input name="metal" type="checkbox" /> Metal pipe</label>
+            </div>
+            <p class="muted">Figures are design targets from the fleet catalog.</p>
+          </form>
+          <div class="panel"><h3>Recommendation</h3><div class="result" id="plan-out" aria-live="polite"></div></div>
+        </div>
+      </section>
+
+      <section id="calculators">
+        <h2>Design calculators</h2>
+        <div class="panels" id="calcs"></div>
+      </section>
+
+      <section id="chainage">
+        <h2>Chainage simulation</h2>
+        <div class="panel">
+          <p class="muted">A synthetic run with wheel slip. The particle filter is corrected by noisy payout readings and joint events. This is a simulation, not a measurement.</p>
+          <form class="fields" id="sim-form" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+            <label>Length (m)<input name="span" type="number" min="10" max="200" value="60" /></label>
+            <label>Wheel slip (%)<input name="slip" type="number" min="0" max="50" value="12" /></label>
+            <label>Joint spacing (m)<input name="joint" type="number" min="2" max="50" value="6" /></label>
+            <label>Payout noise (m)<input name="noise" type="number" min="0.02" max="2" step="0.02" value="0.1" /></label>
+          </form>
+          <button class="action" id="sim-run" type="button">Run simulation</button>
+          <div class="legend"><span><i style="background:#c0392b"></i>Wheel odometry error</span><span><i style="background:#1d4e89"></i>Filter error</span><span><i style="background:#9fbbe0"></i>Filter ±2σ</span></div>
+          <canvas id="sim" role="img" aria-label="Simulated position error"></canvas>
+          <div class="result" id="sim-out" style="margin-top:10px" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="software">
+        <h2>Software</h2>
+        <p><code>inspectkit</code> is a standard-library Python package in the repository. It holds the design relations, the Chainage particle filter, inspection records with calibration and uncertainty, the machine planner, a safety monitor, and the survey simulation.</p>
+        <pre>cd software
+python -m inspectkit plan culvert --access 600 --length 120 --water flooded
+python -m inspectkit simulate --length 60 --out out
+python -m inspectkit validate out/survey.json
+python -m unittest discover -s tests</pre>
+      </section>
+
+      <section id="limits">
+        <h2>Limits</h2>
+        <ul>
+          <li>No field measurements, weighed masses, or measured endurance figures are claimed.</li>
+          <li>Layout envelopes are CAD bounding boxes.</li>
+          <li>Heat-treatment times on the shop sheets are design checks, not furnace logs.</li>
+          <li>Shop machines are sized to the robot blanks. The saw takes a 680 x 420 mm blank. The lathe swing is 460 mm. The furnace chamber is 700 x 460 x 240 mm.</li>
+          <li>The documents are drafts and have not been peer reviewed.</li>
+        </ul>
+      </section>
+    </main>
+    <dialog id="detail" aria-labelledby="detail-title"><div class="dlg" id="detail-body"></div></dialog>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

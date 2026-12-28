@@ -30,8 +30,10 @@ from reportlab.platypus import (
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "cad"))
 
+from expansion import BUILDERS as EXPANSION_BUILDERS  # noqa: E402
 from machines import BUILDERS as MACHINE_BUILDERS  # noqa: E402
 from robots import BUILDERS as ROBOT_BUILDERS  # noqa: E402
+from support import BUILDERS as SUPPORT_BUILDERS  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "manufacturing-route.pdf"
 
@@ -108,6 +110,62 @@ BOUGHT_EXACT = {
     "dredge pump",
     "hydraulic manifold",
     "hydraulic coupling",
+    "rear camera",
+    "forward camera lens",
+    "rear camera lens",
+    "thermography head",
+    "tubesheet camera",
+    "humidity sensor",
+    "raking light",
+    "close-up camera",
+    "scanning sonar",
+    "buoyancy foam",
+    "thruster",
+    "imaging sonar",
+    "depth sensor",
+    "gpr antenna",
+    "impact-echo solenoid",
+    "data logger",
+    "rotor motor",
+    "rotor disc",
+    "2d lidar",
+    "downward camera",
+    "arm actuator",
+    "drive wheel",
+    "drive roller",
+    "laser ring",
+    "pan bearing",
+    "dust and gas sensor",
+    "weld probe",
+    "weld tracker",
+    "probe electronics",
+    "laser caliper",
+    "moisture probe",
+    "conductivity cell",
+    "ut shoe",
+    "display",
+    "joystick",
+    "emergency stop",
+    "keypad",
+    "tether connector",
+    "hoist line",
+    "drain valve",
+    "spray nozzle",
+    "caster",
+    "hydraulic pump",
+    "oil cooler",
+    "pressure gauge",
+    "clear pipe",
+    "clear bend",
+    "clear tee branch",
+    "pull-off load cell",
+    "hydraulic ram",
+    "hydraulic power unit",
+    "tig welder",
+    "argon cylinder",
+    "fume hood",
+    "toggle clamp",
+    "tig torch",
 }
 
 
@@ -183,14 +241,15 @@ def header_footer(canvas, doc):
     canvas.setFont("Times-Roman", 8)
     canvas.setFillColor(HEAD)
     canvas.drawString(18 * mm, A4[1] - 11 * mm, "Manufacturing route")
-    canvas.drawRightString(A4[0] - 18 * mm, A4[1] - 11 * mm, "Design route, 27 December 2026")
+    canvas.drawRightString(A4[0] - 18 * mm, A4[1] - 11 * mm, "Design route, 28 December 2026")
     canvas.drawString(18 * mm, 7 * mm, "Punya Malaiya Jain  ·  IIT Madras")
     canvas.drawRightString(A4[0] - 18 * mm, 7 * mm, str(doc.page))
     canvas.restoreState()
 
 
 def is_bought(desc: str) -> bool:
-    return desc.lower() in BOUGHT_EXACT
+    key = desc.lower()
+    return key in BOUGHT_EXACT or key.startswith("reference ")
 
 
 def body_groups(model):
@@ -216,7 +275,7 @@ def component_table(st):
         P("Made from stock", st["cellb"]),
         P("Bought", st["cellb"]),
     ]]
-    for stem, builder in list(ROBOT_BUILDERS) + list(MACHINE_BUILDERS):
+    for stem, builder in [*ROBOT_BUILDERS, *EXPANSION_BUILDERS, *SUPPORT_BUILDERS, *MACHINE_BUILDERS]:
         model = builder()
         made, bought = body_groups(model)
         rows.append([
@@ -249,7 +308,7 @@ def build():
     story.append(P("Indian Institute of Technology Madras", st["author"]))
     story.append(Spacer(1, 2 * mm))
     story.append(P(
-        "27 December 2026. Companion to the design study. Not a shop traveller.",
+        "28 December 2026, Revision F. Companion to the design study. Not a shop traveller.",
         st["meta"],
     ))
 
@@ -277,6 +336,8 @@ def build():
         "Cut stock on the cutoff saw, MF-01. Leave stock on every face the lathe will finish. Capacity is 40 mm bar, 32 mm plate, and a 680 x 420 mm blank.",
         "Rough-turn and bore on the bench lathe, MF-02. Leave 0.5 mm on diameters that will mate.",
         "Drill from the tailstock. Tap on the same lathe. Wind springs on the mandrel, MF-05, chucked in the lathe.",
+        "Fold sheet blanks on the press brake, MF-07, while the 6061 is still soft.",
+        "Tack and weld folded panels and frame members on the weld bench, MF-08.",
         "Solution-treat 6061 in the furnace, MF-03, then quench in MF-04 within 15 s.",
         "Age the quenched 6061 the same day. Do not leave W-temper parts overnight.",
         "Finish-turn mating diameters after age: module outside, bearing seats, drum bore.",
@@ -291,6 +352,8 @@ def build():
         "Turning and boring. The only machine-tool process. Swing 460 mm, between centres 560 mm.",
         "Drilling and tapping. From the tailstock, on the same spindle.",
         "Spring winding. 0.8 mm music wire on a 4 mm mandrel, one wire diameter of pitch per turn.",
+        "Bending. Air bend up to 3 mm 6061 sheet on an 800 mm bed, before heat treatment.",
+        "Welding. AC TIG for aluminium. Weld before the final heat treatment where the part fits the furnace.",
         "Solution treatment. 6061 at 530 C for 45 min for these sections.",
         "Quench. Water below 27 C, about 170 litres, paddle running. Transfer under 15 s. The tank takes the 640 mm hull.",
         "Age. 177 C for 8 h, then air cool.",
@@ -302,7 +365,7 @@ def build():
 
     story.append(P("4. Machines", st["h1"]))
     story.append(P(
-        "Six shop machines cover the route. Each one is a layout assembly with STEP, "
+        "Eight shop machines cover the route. Each one is a layout assembly with STEP, "
         "STL, a first-angle sheet, DXF, and a FreeCAD document.",
         st["body"],
     ))
@@ -313,6 +376,8 @@ def build():
         "MF-04 quench tank. Sits at the furnace door. Tank 820 x 540 x 420 mm, about 170 litres. Stainless basket goes into the furnace with the parts and takes the 640 mm hull.",
         "MF-05 spring mandrel and guide. Chucks in the lathe. Tension pad and pitch screw.",
         "MF-06 calibration and pull stand. Steel tape 2 m, scale to 250 N, weights 1, 2, 5, and 10 N.",
+        "MF-07 sheet press brake. 800 mm bed, 3 mm 6061 sheet, about 150 kN from two hydraulic rams. An air bend of 0.8 m of 3 mm sheet over a 24 mm die is estimated at about 132 kN.",
+        "MF-08 weld and fixture bench. 1200 x 800 mm steel table, TIG welder, argon, screen, and fume hood.",
     ], st["body"]))
 
     story.append(P("5. Stock and capacity", st["h1"]))
@@ -335,6 +400,14 @@ def build():
         "on these machines. Shop frames larger than the saw blank, including the "
         "lathe bed and the furnace case, are bought as cut plate and bar. The saw "
         "is sized for the robot stock.",
+        st["body"],
+    ))
+    story.append(P(
+        "The Revision F robots, IR-23 to IR-32, were laid out inside the same capacities. "
+        "The largest new made bodies are the Pile clamp half-rings, about 562 x 260 x 30 mm, "
+        "and the Stack spine, 420 mm long. Frames on the field-support equipment, FS-01 to "
+        "FS-06, and the test rigs, TR-01 to TR-03, that exceed the saw blank are bought as "
+        "cut stock, like the shop frames.",
         st["body"],
     ))
 
@@ -372,7 +445,8 @@ def build():
         "survey still holds: Chainage, Elbow, Section, Bay or Diaphragm, Index, Sump-B "
         "then Sump-C, then Skin, Dredge, and Void. Sheath as a robot is last. The shop "
         "machines come before the first robot part: saw, lathe, furnace, quench tank, "
-        "spring tool, then the proof stand.",
+        "spring tool, press brake, weld bench, then the proof stand. The Chainage bench, "
+        "elbow course, and adhesion rig are built alongside the first robots they test.",
         st["body"],
     ))
 

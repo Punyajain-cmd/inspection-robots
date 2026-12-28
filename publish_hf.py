@@ -19,7 +19,11 @@ def main() -> None:
         (ROOT / "huggingface" / "README.md", "README.md"),
         (ROOT / "papers" / "inspection-robots-design-study.pdf", "inspection-robots-design-study.pdf"),
         (ROOT / "papers" / "manufacturing-route.pdf", "manufacturing-route.pdf"),
+        (ROOT / "papers" / "engineering-calculations.pdf", "engineering-calculations.pdf"),
+        (ROOT / "papers" / "operations-and-validation.pdf", "operations-and-validation.pdf"),
         (ROOT / "Inspection-Robot-Challenges.md", "Inspection-Robot-Challenges.md"),
+        (ROOT / "Inspection-Robot-Expansion.md", "Inspection-Robot-Expansion.md"),
+        (ROOT / "software" / "examples" / "survey.json", "simulated-survey.json"),
         (ROOT / "cad" / "out" / "manifest.json", "manifest.json"),
         (Path(r"D:\Inspection-Robots-Complete.zip"), "Inspection-Robots-Complete.zip"),
     ]
